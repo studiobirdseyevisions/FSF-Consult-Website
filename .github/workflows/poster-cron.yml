@@ -1,0 +1,34 @@
+# FSF poster timer: calls the poster about every 5 minutes so due Instagram posts go out.
+# GitHub may delay scheduled runs (often 5-15 min, sometimes more) and only runs them from main.
+name: FSF poster timer
+
+on:
+  schedule:
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fsf-poster
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Publish due posts
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "CRON_SECRET is not set in the repo's Actions secrets yet; nothing to do."
+            exit 0
+          fi
+          code=$(curl -sS -o reply.json -w '%{http_code}' --max-time 90 \
+            -X POST -H "Authorization: Bearer $CRON_SECRET" \
+            https://fsfconsult.vercel.app/api/poster/run || echo 000)
+          echo "HTTP $code"
+          cat reply.json 2>/dev/null; echo
+          test "$code" = "200"
