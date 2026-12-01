@@ -84,12 +84,13 @@ export async function renderDashboard({ store, env, now = Date.now() }) {
   if (isDryRun(env)) banners.push(`<div class="banner warn"><strong>Test mode:</strong> this deployment never posts to Instagram (preview or POSTER_DRY_RUN).</div>`);
   if (authErr) banners.push(`<div class="banner bad"><strong>Publishing is held:</strong> Instagram rejected the access token (${esc(authErr.message)}). Make a new token, paste it into Vercel as IG_ACCESS_TOKEN and redeploy, or <button data-action="clear_token_error">Try again</button></div>`);
   if (!tok.present) banners.push(`<div class="banner bad">No Instagram token set (IG_ACCESS_TOKEN).</div>`);
-  if (!env.TOKEN_ENC_KEY) banners.push(`<div class="banner warn">TOKEN_ENC_KEY is not set, so the token can't be refreshed automatically.</div>`);
+  if (tok.refreshes && !env.TOKEN_ENC_KEY) banners.push(`<div class="banner warn">TOKEN_ENC_KEY is not set, so the token can't be refreshed automatically.</div>`);
   const lastAge = last ? (now - Date.parse(last.at)) / 60000 : Infinity;
   if (lastAge > 30) banners.push(`<div class="banner bad">The timer has not run for ${last ? Math.round(lastAge) + ' minutes' : 'a while (never)'}. Check GitHub → Actions → "FSF poster timer".</div>`);
 
   let tokenLine = 'unknown';
-  if (tok.expires_at) {
+  if (tok.present && !tok.refreshes) tokenLine = 'system-user token (does not expire)';
+  else if (tok.expires_at) {
     const days = Math.floor((Date.parse(tok.expires_at) - now) / 86400000);
     tokenLine = `${days} days left (until ${formatEat(tok.expires_at)})`;
     if (days < 14) banners.push(`<div class="banner bad">The Instagram token expires in ${days} days and automatic refresh is failing${tok.last_refresh_error ? `: ${esc(tok.last_refresh_error)}` : ''}.</div>`);

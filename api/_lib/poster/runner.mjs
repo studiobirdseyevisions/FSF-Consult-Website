@@ -2,7 +2,7 @@
 import { igClient, dryRunClient, IgError } from './instagram.mjs';
 import { processPost } from './publish.mjs';
 import { decrypt, encrypt, fingerprint } from './crypto.mjs';
-import { isDryRun, RUN_BUDGET_MS, TOKEN_REFRESH_EVERY_MS, TOKEN_RETRY_MS } from './config.mjs';
+import { isDryRun, graphHost, tokenRefreshes, RUN_BUDGET_MS, TOKEN_REFRESH_EVERY_MS, TOKEN_RETRY_MS } from './config.mjs';
 
 export async function resolveToken(store, env) {
   const envToken = env.IG_ACCESS_TOKEN || '';
@@ -10,7 +10,7 @@ export async function resolveToken(store, env) {
   const rec = await store.getTokenRecord();
   let token = envToken;
   let source = envToken ? 'env' : 'none';
-  if (rec && rec.env_fp === fp && rec.box && env.TOKEN_ENC_KEY) {
+  if (tokenRefreshes(env) && rec && rec.env_fp === fp && rec.box && env.TOKEN_ENC_KEY) {
     try { token = decrypt(rec.box, env.TOKEN_ENC_KEY); source = 'refreshed'; } catch { /* fall back to env token */ }
   }
   return { token, fp, source, rec: rec && rec.env_fp === fp ? rec : null };
@@ -21,6 +21,7 @@ export async function tokenStatus(store, env) {
   const t = await resolveToken(store, env);
   return {
     present: Boolean(t.token),
+    refreshes: tokenRefreshes(env),
     source: t.source,
     refreshed_at: t.rec?.refreshed_at || null,
     expires_at: t.rec?.expires_at || null,
@@ -71,7 +72,7 @@ export async function runDue({ store, env, fetchImpl = fetch, now = () => Date.n
     summary.skipped = 'IG_ACCESS_TOKEN or IG_USER_ID not set';
     return finish();
   }
-  const ig = igOverride || (dry ? dryRunClient() : igClient({ userId: env.IG_USER_ID, token: tok.token, fetchImpl }));
+  const ig = igOverride || (dry ? dryRunClient() : igClient({ userId: env.IG_USER_ID, token: tok.token, fetchImpl, host: graphHost(env), appSecret: env.META_APP_SECRET || '' }));
 
   const authErr = await store.getAuthError();
   if (authErr && authErr.fp !== tok.fp) await store.clearAuthError(); // a new token was pasted
@@ -131,6 +132,7 @@ export async function runDue({ store, env, fetchImpl = fetch, now = () => Date.n
     }
   }
 
-  if (!dry || igOverride) summary.token = await maybeRefreshToken(store, env, ig, tok, now());
+  if (tokenRefreshes(env) && (!dry || igOverride)) summary.token = await maybeRefreshToken(store, env, ig, tok, now());
+  else if (!tokenRefreshes(env)) summary.token = 'not needed';
   return finish();
 }

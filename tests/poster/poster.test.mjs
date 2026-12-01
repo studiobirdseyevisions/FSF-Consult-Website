@@ -11,6 +11,7 @@ import { encrypt, decrypt } from '../../api/_lib/poster/crypto.mjs';
 import { handlePost, handleGet } from '../../api/_lib/poster/agent.mjs';
 import { handleAdminGet, handleAdminPost } from '../../api/_lib/poster/admin.mjs';
 import { makeSessionCookie } from '../../api/_lib/poster/http.mjs';
+import { graphHost, tokenRefreshes } from '../../api/_lib/poster/config.mjs';
 
 const BASE = 'https://fsfconsult.vercel.app/campaign/2026-11/';
 const T0 = Date.parse('2026-11-24T15:00:00Z'); // 18:00 EAT
@@ -44,7 +45,7 @@ function mkPost(over = {}) {
   return post;
 }
 
-const env0 = { IG_ACCESS_TOKEN: 'ENVTOKEN', IG_USER_ID: '123', TOKEN_ENC_KEY: 'k'.repeat(64), CRON_SECRET: 'cron', AGENT_API_KEY: 'agent', ADMIN_PASSWORD: 'pw' };
+const env0 = { IG_API: 'instagram', IG_ACCESS_TOKEN: 'ENVTOKEN', IG_USER_ID: '123', TOKEN_ENC_KEY: 'k'.repeat(64), CRON_SECRET: 'cron', AGENT_API_KEY: 'agent', ADMIN_PASSWORD: 'pw' };
 const newStore = (c) => createStore(memoryCommander(c.now), {});
 
 // ---------- time ----------
@@ -318,4 +319,25 @@ test('status page: login required, actions need same origin + header, approve/pa
   const expired = makeSessionCookie(env0, c.now() - 13 * 3600 * 1000).split(';')[0];
   const old = await handleAdminGet(req('/poster', { headers: { cookie: expired } }), { env: env0, store, now: c.now() });
   assert.match(await old.text(), /Sign in/);
+});
+
+test('system-user route (default): graph.facebook.com, no refresh, appsecret_proof when set', async () => {
+  const c = clock(T0 + 3600000 + 60000);
+  const store = newStore(c);
+  const envF = { ...env0, IG_API: undefined };
+  assert.equal(graphHost(envF), 'https://graph.facebook.com');
+  assert.equal(tokenRefreshes(envF), false);
+  const p = mkPost(); p.status = 'queued'; await store.savePost(p);
+  const s = await runDue({ store, env: envF, now: c.now, sleep: c.sleep, ig: fakeIg() });
+  assert.equal(s.published, 1);
+  assert.equal(s.token, 'not needed');
+  assert.equal(await store.getTokenRecord(), null);
+  const seen = [];
+  const ig = igClient({ userId: '1', token: 'TOK', appSecret: 'shh', host: graphHost(envF), fetchImpl: async (url, init) => { seen.push({ url: String(url), body: String(init.body || '') }); return new Response('{"data":[]}'); } });
+  await ig.publishingLimit();
+  await ig.createContainer({ image_url: 'x' });
+  assert.match(seen[0].url, /^https:\/\/graph\.facebook\.com\/v27\.0\/1\/content_publishing_limit\?/);
+  assert.match(seen[0].url, /appsecret_proof=[0-9a-f]{64}/);
+  assert.match(seen[1].body, /appsecret_proof=[0-9a-f]{64}/);
+  assert.ok(!seen.some((s) => s.url.includes('shh') || s.body.includes('shh')), 'secret itself never sent');
 });

@@ -1,6 +1,10 @@
 // FSF Poster: shared settings. No secrets live here; they come from Vercel env vars.
 
-export const GRAPH_HOST = 'https://graph.instagram.com';
+// Two Meta routes. 'facebook' (default): Unified login / system-user token from FSF's Business
+// settings, sent to graph.facebook.com; it never expires, so it is not refreshed.
+// 'instagram': the older Instagram Login route (60-day token, refreshed weekly).
+export const GRAPH_HOSTS = { facebook: 'https://graph.facebook.com', instagram: 'https://graph.instagram.com' };
+export const GRAPH_HOST = GRAPH_HOSTS.facebook;
 export const GRAPH_VERSION = 'v27.0';
 
 export const DEFAULT_MEDIA_PREFIX = 'https://fsfconsult.vercel.app/campaign/';
@@ -29,6 +33,19 @@ export const STATUS_POLL_MS = 5 * 1000;
 export const TOKEN_REFRESH_EVERY_MS = 7 * 24 * 60 * 60 * 1000;
 export const TOKEN_RETRY_MS = 24 * 60 * 60 * 1000;
 export const SESSION_HOURS = 12;
+
+export function igApi(env) {
+  return env.IG_API === 'instagram' ? 'instagram' : 'facebook';
+}
+
+export function graphHost(env) {
+  return GRAPH_HOSTS[igApi(env)];
+}
+
+// Only Instagram Login tokens expire and need refreshing.
+export function tokenRefreshes(env) {
+  return igApi(env) === 'instagram';
+}
 
 export function mediaPrefix(env) {
   return env.POSTER_MEDIA_PREFIX || DEFAULT_MEDIA_PREFIX;

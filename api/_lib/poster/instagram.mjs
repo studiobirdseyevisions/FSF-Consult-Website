@@ -1,5 +1,7 @@
-// Instagram Graph API (Instagram Login route, graph.instagram.com). Plain fetch.
+// Instagram Graph API publishing. Works on graph.facebook.com (system-user token, default)
+// or graph.instagram.com (Instagram Login token). Plain fetch.
 // The access token is sent in the request but never put in error messages or logs.
+import { createHmac } from 'node:crypto';
 import { GRAPH_HOST, GRAPH_VERSION } from './config.mjs';
 
 const TRANSIENT_CODES = new Set([1, 2, 4, 17, 32, 341, 613]);
@@ -30,10 +32,13 @@ export function classify(err, httpStatus) {
   return new IgError({ message, kind, code, subcode, httpStatus });
 }
 
-export function igClient({ userId, token, fetchImpl = fetch, host = GRAPH_HOST, version = GRAPH_VERSION, timeoutMs = 25000 }) {
+// appSecret is optional: if the Meta app has "Require App Secret" on, pass it and every call
+// carries appsecret_proof (an HMAC of the token; the secret itself is never sent).
+export function igClient({ userId, token, fetchImpl = fetch, host = GRAPH_HOST, version = GRAPH_VERSION, timeoutMs = 25000, appSecret = '' }) {
+  const proof = appSecret ? createHmac('sha256', appSecret).update(token).digest('hex') : undefined;
   async function call(method, path, params = {}, { versioned = true } = {}) {
     const url = new URL(`${host}/${versioned ? version + '/' : ''}${path}`);
-    const all = { ...params, access_token: token };
+    const all = { ...params, access_token: token, appsecret_proof: proof };
     const init = { method, signal: AbortSignal.timeout(timeoutMs) };
     if (method === 'GET') {
       for (const [k, v] of Object.entries(all)) if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
