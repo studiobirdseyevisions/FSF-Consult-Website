@@ -10,6 +10,7 @@ export const GRAPH_VERSION = 'v27.0';
 export const DEFAULT_MEDIA_PREFIX = 'https://fsfconsult.vercel.app/campaign/';
 
 export const TYPES = ['image', 'carousel', 'reel', 'story'];
+export const CHANNELS = ['instagram', 'telegram']; // WhatsApp Channels have no posting API
 export const STATUSES = ['needs_approval', 'queued', 'paused', 'publishing', 'published', 'failed', 'deleted'];
 
 export const CAROUSEL_MAX = 10; // Meta allows 20; FSF keeps 10.

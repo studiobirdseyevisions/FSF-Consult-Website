@@ -2,7 +2,8 @@
 import { html, json, hasSession, makeSessionCookie, clearSessionCookie, sameOrigin, clientIp } from './http.mjs';
 import { safeEqual } from './crypto.mjs';
 import { formatEat, eatLocalToUtc, utcToEatLocal } from './time.mjs';
-import { addEvent, resetForRetry } from './publish.mjs';
+import { addEvent, resetForRetry, channelsOf } from './publish.mjs';
+import { telegramConfigured } from './telegram.mjs';
 import { runDue, tokenStatus } from './runner.mjs';
 import { isDryRun, LATE_WINDOW_MS } from './config.mjs';
 
@@ -57,6 +58,9 @@ function buttons(p) {
   return out.join(' ');
 }
 
+const CHANNEL = { instagram: 'Instagram', telegram: 'Telegram' };
+const channelDone = (p, c) => (c === 'instagram' ? Boolean(p.ig_published_at || (p.status === 'published' && !p.channels)) : Boolean(p.tg?.message_id));
+
 function postCard(p) {
   const thumbs = p.media.map((m, i) => m.kind === 'image'
     ? `<a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="${esc(m.alt || `item ${i + 1}`)}" loading="lazy"></a>`
@@ -64,14 +68,16 @@ function postCard(p) {
   const alts = p.media.filter((m) => m.alt).map((m, i) => `<li>${esc(m.alt)}</li>`).join('');
   const editable = ['needs_approval', 'queued', 'paused', 'failed'].includes(p.status);
   return `<div class="card" id="post-${esc(p.id)}">
-<div class="row"><strong>${esc(formatEat(p.publish_at))}</strong><span class="badge">${esc(TYPE[p.type] || p.type)}</span><span class="badge s-${esc(p.status)}">${esc(LABEL[p.status] || p.status)}</span><span class="muted">${esc(p.id)}</span></div>
+<div class="row"><strong>${esc(formatEat(p.publish_at))}</strong><span class="badge">${esc(TYPE[p.type] || p.type)}</span><span class="badge s-${esc(p.status)}">${esc(LABEL[p.status] || p.status)}</span>${channelsOf(p).map((c) => `<span class="badge">${esc(CHANNEL[c] || c)}${channelDone(p, c) ? ' ✓' : ''}</span>`).join('')}<span class="muted">${esc(p.id)}</span></div>
 <div class="thumbs">${thumbs}</div>
 ${p.caption ? `<details><summary>Caption (${p.caption.length} characters)</summary><pre>${esc(p.caption)}</pre></details>` : '<div class="muted">No caption</div>'}
 ${alts ? `<details><summary>Alt text</summary><ol>${alts}</ol></details>` : ''}
 ${p.note ? `<div class="muted">Note: ${esc(p.note)}</div>` : ''}
 ${p.last_error ? `<p class="err">${esc(p.last_error)}</p>` : ''}
 ${p.next_attempt_at && p.status === 'queued' ? `<div class="muted">Next try: ${esc(formatEat(p.next_attempt_at))} (attempt ${p.attempts + 1} of 5)</div>` : ''}
-${p.permalink ? `<p><a href="${esc(p.permalink)}" target="_blank" rel="noopener">Open on Instagram</a> · ${esc(formatEat(p.published_at))}</p>` : p.status === 'published' ? `<p class="muted">Published ${esc(formatEat(p.published_at))}</p>` : ''}
+${p.permalink ? `<p><a href="${esc(p.permalink)}" target="_blank" rel="noopener">Open on Instagram</a>${p.ig_published_at || p.published_at ? ` · ${esc(formatEat(p.ig_published_at || p.published_at))}` : ''}</p>` : ''}
+${p.tg?.message_id ? `<p>${p.tg.link ? `<a href="${esc(p.tg.link)}" target="_blank" rel="noopener">Open on Telegram</a>` : 'Posted on Telegram'} · ${esc(formatEat(p.tg.sent_at))}${p.tg.note ? ` <span class="err">(${esc(p.tg.note)})</span>` : ''}</p>` : ''}
+${!p.permalink && !p.tg?.message_id && p.status === 'published' ? `<p class="muted">Published ${esc(formatEat(p.published_at))}</p>` : ''}
 <div class="row">${buttons(p)}</div>
 ${editable ? `<div class="row" style="margin-top:8px"><input type="datetime-local" value="${esc(utcToEatLocal(p.publish_at))}" data-time-for="${esc(p.id)}" aria-label="New time in EAT"><button data-action="reschedule" data-id="${esc(p.id)}">Change time (EAT)</button></div>` : ''}
 <details><summary class="muted">History</summary><pre>${esc((p.history || []).map((h) => `${formatEat(h.at)}  ${h.event}`).join('\n'))}</pre></details>
@@ -81,7 +87,7 @@ ${editable ? `<div class="row" style="margin-top:8px"><input type="datetime-loca
 export async function renderDashboard({ store, env, now = Date.now() }) {
   const [posts, last, quota, authErr, tok] = await Promise.all([store.allPosts(), store.lastRun(), store.getQuota(), store.getAuthError(), tokenStatus(store, env)]);
   const banners = [];
-  if (isDryRun(env)) banners.push(`<div class="banner warn"><strong>Test mode:</strong> this deployment never posts to Instagram (preview or POSTER_DRY_RUN).</div>`);
+  if (isDryRun(env)) banners.push(`<div class="banner warn"><strong>Test mode:</strong> this deployment never posts anywhere (preview or POSTER_DRY_RUN).</div>`);
   if (authErr) banners.push(`<div class="banner bad"><strong>Publishing is held:</strong> Instagram rejected the access token (${esc(authErr.message)}). Make a new token, paste it into Vercel as IG_ACCESS_TOKEN and redeploy, or <button data-action="clear_token_error">Try again</button></div>`);
   if (!tok.present) banners.push(`<div class="banner bad">No Instagram token set (IG_ACCESS_TOKEN).</div>`);
   if (tok.refreshes && !env.TOKEN_ENC_KEY) banners.push(`<div class="banner warn">TOKEN_ENC_KEY is not set, so the token can't be refreshed automatically.</div>`);
@@ -104,12 +110,13 @@ export async function renderDashboard({ store, env, now = Date.now() }) {
   };
   const sections = Object.entries(groups).map(([name, list]) => `<h2>${esc(name)} (${list.length})</h2>${list.length ? list.map(postCard).join('') : '<p class="muted">Nothing here.</p>'}`).join('');
 
-  const body = `<header><h1>FSF Poster · @fsfconsult</h1><div class="row"><button data-action="run_now">Run now</button><button data-action="logout">Sign out</button></div></header><main>
+  const body = `<header><h1>FSF Poster</h1><div class="row"><button data-action="run_now">Run now</button><button data-action="logout">Sign out</button></div></header><main>
 ${banners.join('')}
 <div class="grid">
 <div class="card"><div class="muted">Last timer run</div><strong>${last ? esc(formatEat(last.at)) : 'never'}</strong>${last?.skipped ? `<div class="muted">${esc(last.skipped)}</div>` : ''}</div>
 <div class="card"><div class="muted">Instagram posts used, last 24 h</div><strong>${quota ? `${quota.usage} of ${quota.total}` : '—'}</strong></div>
 <div class="card"><div class="muted">Access token</div><strong>${esc(tokenLine)}</strong></div>
+<div class="card"><div class="muted">Telegram</div><strong>${telegramConfigured(env) ? `set up (${esc(env.TELEGRAM_CHAT_ID)})` : 'not set up yet'}</strong></div>
 </div>
 <p class="muted">All times are East Africa Time (EAT, UTC+3). The timer runs about every 5 minutes, so posts go out a few minutes after their time. Posts more than 6 hours late are not sent automatically.</p>
 ${sections}
@@ -120,7 +127,7 @@ document.addEventListener('click', async (e) => {
   const btn = e.target.closest('button[data-action]');
   if (!btn) return;
   const action = btn.dataset.action, id = btn.dataset.id;
-  const confirmText = { delete: 'Delete this post from the queue? (It does not delete anything already on Instagram.)', publish_now: 'Publish this post to Instagram now?', approve: 'Approve this post? It will be published at its time.' }[action];
+  const confirmText = { delete: 'Delete this post from the queue? (It does not delete anything already on Instagram.)', publish_now: 'Publish this post now? (Channels it already went to are skipped.)', approve: 'Approve this post? It will be published at its time.' }[action];
   if (confirmText && !confirm(confirmText)) return;
   const payload = { action, id };
   if (action === 'reschedule') payload.local = document.querySelector('[data-time-for="' + CSS.escape(id) + '"]').value;

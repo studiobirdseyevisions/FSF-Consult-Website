@@ -1,7 +1,8 @@
-// Publishes one post. Works as a small state machine that can stop and carry on in the next run:
+// Publishes one post to its channels (Instagram, Telegram). Instagram works as a small state machine that can stop and carry on in the next run:
 //   (carousel children) -> container -> wait until FINISHED -> media_publish -> permalink.
 // Before publishing it always checks the container status, so a post is never published twice.
 import { IgError } from './instagram.mjs';
+import { TgError, sendToTelegram, tgLink } from './telegram.mjs';
 import { LATE_WINDOW_MS, MAX_ATTEMPTS, BACKOFF_MIN, VIDEO_STUCK_MS, STATUS_WAIT_MS, STATUS_POLL_MS } from './config.mjs';
 import { formatEat } from './time.mjs';
 
@@ -90,89 +91,152 @@ async function ensureContainer(post, ctx) {
   await ctx.persist(post);
 }
 
-async function markPublished(post, ctx, mediaId) {
-  post.status = 'published';
+async function markIgDone(post, ctx, mediaId) {
   post.media_id = mediaId || null;
-  post.published_at = new Date(ctx.now()).toISOString();
-  post.last_error = null;
-  post.next_attempt_at = null;
+  post.ig_published_at = new Date(ctx.now()).toISOString();
   if (mediaId) {
     try {
       const info = await ctx.ig.mediaInfo(mediaId);
       post.permalink = info.permalink || null;
     } catch { /* the post is live; the link is a nice-to-have */ }
   }
-  addEvent(post, ctx.now(), post.permalink ? `published: ${post.permalink}` : 'published');
+  addEvent(post, ctx.now(), post.permalink ? `Instagram: published ${post.permalink}` : 'Instagram: published');
+  await ctx.persist(post);
+}
+
+export function channelsOf(post) {
+  return Array.isArray(post.channels) && post.channels.length ? post.channels : ['instagram'];
+}
+
+export function needsInstagram(post) {
+  return channelsOf(post).includes('instagram') && !post.ig_published_at;
+}
+
+export function needsTelegram(post) {
+  return channelsOf(post).includes('telegram') && !post.tg?.message_id;
+}
+
+// Returns 'done' | 'waiting'; throws IgError.
+async function instagramStep(post, ctx) {
+  if (!ctx.ig) throw new IgError({ message: "Instagram isn't connected yet (IG_ACCESS_TOKEN / IG_USER_ID)", kind: 'permanent' });
+  await ensureContainer(post, ctx);
+  const code = await waitForContainer(post.container_id, ctx, post.container_created_at);
+  if (code === 'EXPIRED') {
+    clearContainers(post);
+    throw new IgError({ message: 'Instagram container expired (24 h); it will be created again', kind: 'transient' });
+  }
+  if (code === 'PUBLISHED') {
+    await markIgDone(post, ctx, post.media_id);
+    return 'done';
+  }
+  let res;
+  try {
+    res = await ctx.ig.publish(post.container_id);
+  } catch (e) {
+    if (e instanceof IgError && e.ambiguous) {
+      const s = await ctx.ig.containerStatus(post.container_id).catch(() => null);
+      if (s?.status_code === 'PUBLISHED') {
+        await markIgDone(post, ctx, null);
+        return 'done';
+      }
+    }
+    throw e;
+  }
+  await markIgDone(post, ctx, res.id);
+  return 'done';
+}
+
+async function telegramStep(post, ctx) {
+  if (!ctx.tg) throw new TgError({ message: "Telegram isn't set up yet (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID)", kind: 'permanent' });
+  let r;
+  try {
+    r = await sendToTelegram(post, ctx.tg);
+  } catch (e) {
+    if (e instanceof TgError && e.ambiguous) {
+      // No answer from Telegram: it may have posted. Don't risk a double post; let the user check.
+      throw new TgError({ message: `${e.message}; it may have posted. Check the channel, then press Retry only if it's missing`, kind: 'permanent' });
+    }
+    throw e;
+  }
+  post.tg = { message_id: r.message_id, link: tgLink(ctx.tgChatId, r.message_id), sent_at: new Date(ctx.now()).toISOString(), note: r.caption_error ? `caption message failed: ${r.caption_error}` : null };
+  addEvent(post, ctx.now(), `Telegram: posted${post.tg.link ? ' ' + post.tg.link : ''}${r.caption_error ? ' (caption message failed: ' + r.caption_error + ')' : ''}`);
+  await ctx.persist(post);
 }
 
 // Returns 'published' | 'waiting' | 'retry' | 'failed' | 'auth'.
+// Each channel is done at most once: a channel that already worked is never posted again.
 export async function processPost(post, ctx) {
   const now = ctx.now();
-  if (!post.force && !post.container_id && now - Date.parse(post.publish_at) > LATE_WINDOW_MS) {
+  const started = Boolean(post.container_id || post.ig_published_at || post.tg?.message_id);
+  if (!post.force && !started && now - Date.parse(post.publish_at) > LATE_WINDOW_MS) {
     post.status = 'failed';
     post.last_error = `Missed window: more than 6 hours late (due ${formatEat(post.publish_at)}), so it was not posted. Use "Publish now" or change the time.`;
     addEvent(post, now, 'not posted: more than 6 h late');
     return 'failed';
   }
   post.status = 'publishing';
-  try {
-    await ensureContainer(post, ctx);
-    const code = await waitForContainer(post.container_id, ctx, post.container_created_at);
-    if (code === 'EXPIRED') {
-      clearContainers(post);
-      throw new IgError({ message: 'Instagram container expired (24 h); it will be created again', kind: 'transient' });
+  const errors = [];
+  let waiting = false;
+
+  // Telegram first: it is quick and should go out on time even while Instagram processes a video.
+  if (needsTelegram(post)) {
+    try { await telegramStep(post, ctx); } catch (err) {
+      errors.push(['Telegram', err instanceof TgError ? err : new TgError({ message: `Unexpected error: ${err?.message || err}`, kind: 'transient' })]);
     }
-    if (code === 'PUBLISHED') {
-      await markPublished(post, ctx, post.media_id);
-      return 'published';
-    }
-    let res;
+  }
+  if (needsInstagram(post)) {
     try {
-      res = await ctx.ig.publish(post.container_id);
-    } catch (e) {
-      if (e instanceof IgError && e.ambiguous) {
-        const s = await ctx.ig.containerStatus(post.container_id).catch(() => null);
-        if (s?.status_code === 'PUBLISHED') {
-          await markPublished(post, ctx, null);
-          return 'published';
+      if ((await instagramStep(post, ctx)) === 'waiting') waiting = true;
+    } catch (err) {
+      if (err instanceof Waiting) waiting = true;
+      else {
+        const e = err instanceof IgError ? err : new IgError({ message: `Unexpected error: ${err?.message || err}`, kind: 'transient' });
+        if (e.kind === 'auth') {
+          post.status = 'queued';
+          post.last_error = `Instagram rejected the access token: ${e.message}`;
+          addEvent(post, ctx.now(), 'held: access token problem');
+          return 'auth';
         }
+        errors.push(['Instagram', e]);
       }
-      throw e;
     }
-    await markPublished(post, ctx, res.id);
-    return 'published';
-  } catch (err) {
-    if (err instanceof Waiting) {
+  }
+
+  if (!errors.length) {
+    if (waiting) {
       post.last_error = null;
       addEvent(post, ctx.now(), 'Instagram is still processing the video; checking again next run');
       return 'waiting';
     }
-    const e = err instanceof IgError ? err : new IgError({ message: `Unexpected error: ${err?.message || err}`, kind: 'transient' });
-    if (e.kind === 'auth') {
-      post.status = 'queued';
-      post.last_error = `Instagram rejected the access token: ${e.message}`;
-      addEvent(post, ctx.now(), 'held: access token problem');
-      return 'auth';
-    }
-    post.attempts = (post.attempts || 0) + 1;
-    post.last_error = e.message;
-    if (e.kind === 'transient' && post.attempts < MAX_ATTEMPTS) {
-      const wait = BACKOFF_MIN[Math.min(post.attempts - 1, BACKOFF_MIN.length - 1)];
-      post.status = 'queued';
-      post.next_attempt_at = new Date(ctx.now() + wait * 60000).toISOString();
-      addEvent(post, ctx.now(), `try ${post.attempts} failed (${e.message}); next try in ${wait} min`);
-      return 'retry';
-    }
-    post.status = 'failed';
+    post.status = 'published';
+    post.published_at = new Date(ctx.now()).toISOString();
+    post.last_error = null;
     post.next_attempt_at = null;
-    addEvent(post, ctx.now(), `failed: ${e.message}`);
-    return 'failed';
+    if (channelsOf(post).length > 1) addEvent(post, ctx.now(), 'published on all channels');
+    return 'published';
   }
+
+  const multi = channelsOf(post).length > 1;
+  const message = errors.map(([ch, e]) => (multi ? `${ch}: ${e.message}` : e.message)).join(' · ');
+  post.attempts = (post.attempts || 0) + 1;
+  post.last_error = message;
+  if (errors.every(([, e]) => e.kind === 'transient') && post.attempts < MAX_ATTEMPTS) {
+    const wait = BACKOFF_MIN[Math.min(post.attempts - 1, BACKOFF_MIN.length - 1)];
+    post.status = 'queued';
+    post.next_attempt_at = new Date(ctx.now() + wait * 60000).toISOString();
+    addEvent(post, ctx.now(), `try ${post.attempts} failed (${message}); next try in ${wait} min`);
+    return 'retry';
+  }
+  post.status = 'failed';
+  post.next_attempt_at = null;
+  addEvent(post, ctx.now(), `failed: ${message}`);
+  return 'failed';
 }
 
 // Resets a post for another go (status page "Retry" / "Publish now").
+// Channels that already worked stay done.
 export function resetForRetry(post) {
-  clearContainers(post);
+  if (!post.ig_published_at) clearContainers(post);
   post.attempts = 0;
   post.next_attempt_at = null;
   post.last_error = null;

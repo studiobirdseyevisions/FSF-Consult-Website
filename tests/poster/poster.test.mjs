@@ -12,6 +12,7 @@ import { handlePost, handleGet } from '../../api/_lib/poster/agent.mjs';
 import { handleAdminGet, handleAdminPost } from '../../api/_lib/poster/admin.mjs';
 import { makeSessionCookie } from '../../api/_lib/poster/http.mjs';
 import { graphHost, tokenRefreshes } from '../../api/_lib/poster/config.mjs';
+import { tgClient, sendToTelegram, TgError } from '../../api/_lib/poster/telegram.mjs';
 
 const BASE = 'https://fsfconsult.vercel.app/campaign/2026-11/';
 const T0 = Date.parse('2026-11-24T15:00:00Z'); // 18:00 EAT
@@ -340,4 +341,102 @@ test('system-user route (default): graph.facebook.com, no refresh, appsecret_pro
   assert.match(seen[0].url, /appsecret_proof=[0-9a-f]{64}/);
   assert.match(seen[1].body, /appsecret_proof=[0-9a-f]{64}/);
   assert.ok(!seen.some((s) => s.url.includes('shh') || s.body.includes('shh')), 'secret itself never sent');
+});
+
+// ---------- Telegram ----------
+function fakeTg({ failTimes = 0, error = null } = {}) {
+  const calls = [];
+  let n = 0;
+  let fails = failTimes;
+  const go = (name) => async (...args) => {
+    calls.push([name, ...args]);
+    if (fails > 0) { fails--; throw error || new TgError({ message: 'Telegram is busy', kind: 'transient' }); }
+    return name === 'sendAlbum' ? args[0].map(() => ({ message_id: ++n })) : { message_id: ++n };
+  };
+  return { calls, sendPhoto: go('sendPhoto'), sendVideo: go('sendVideo'), sendAlbum: go('sendAlbum'), sendText: go('sendText') };
+}
+
+test('channels: default instagram, validated, stories stay off Telegram', () => {
+  assert.deepEqual(mkPost().channels, ['instagram']);
+  assert.deepEqual(mkPost({ channels: ['instagram', 'telegram'] }).channels, ['instagram', 'telegram']);
+  const bad = normalizePost({ id: 'x-bad', type: 'image', publish_at: '2026-11-24T19:00+03:00', media: [BASE + 'a.jpg'], channels: ['whatsapp'] }, { now: T0 });
+  assert.match(bad.errors.join(), /channels/);
+  const story = normalizePost({ id: 'x-story', type: 'story', publish_at: '2026-11-24T19:00+03:00', media: [BASE + 's.jpg'], channels: ['instagram', 'telegram'] }, { now: T0 });
+  assert.deepEqual(story.post.channels, ['instagram']);
+  assert.match(story.warnings.join(), /telegram dropped/);
+  const tgStory = normalizePost({ id: 'x-story2', type: 'story', publish_at: '2026-11-24T19:00+03:00', media: [BASE + 's.jpg'], channels: ['telegram'] }, { now: T0 });
+  assert.match(tgStory.errors.join(), /only go to Instagram/);
+});
+
+test('instagram + telegram: both posted once; a Telegram hiccup retries only Telegram', async () => {
+  const c = clock(T0 + 3600000 + 60000);
+  const store = newStore(c);
+  const p = mkPost({ channels: ['instagram', 'telegram'] }); p.status = 'queued'; await store.savePost(p);
+  const ig = fakeIg();
+  const tg = fakeTg({ failTimes: 1 });
+  const env = { ...env0, TELEGRAM_CHAT_ID: '@fsfconsult' };
+  const s1 = await runDue({ store, env, now: c.now, sleep: c.sleep, ig, tg });
+  assert.equal(s1.retry, 1);
+  let saved = await store.getPost(p.id);
+  assert.ok(saved.ig_published_at, 'Instagram went out');
+  assert.equal(saved.status, 'queued');
+  assert.match(saved.last_error, /^Telegram: /);
+  c.advance(6 * 60000);
+  const s2 = await runDue({ store, env, now: c.now, sleep: c.sleep, ig, tg });
+  assert.equal(s2.published, 1);
+  saved = await store.getPost(p.id);
+  assert.equal(saved.status, 'published');
+  assert.equal(ig.calls.filter((x) => x[0] === 'publish').length, 1, 'Instagram published once');
+  assert.equal(tg.calls.length, 2);
+  assert.equal(saved.tg.link, `https://t.me/fsfconsult/${saved.tg.message_id}`);
+});
+
+test('telegram: no answer is never retried automatically (no double posts)', async () => {
+  const c = clock(T0 + 3600000 + 60000);
+  const p = mkPost({ channels: ['telegram'] }); p.status = 'queued';
+  const tg = fakeTg({ failTimes: 1, error: new TgError({ message: 'Telegram did not answer in time', kind: 'transient', ambiguous: true }) });
+  const out = await processPost(p, { ig: null, tg, tgChatId: '@x', now: c.now, sleep: c.sleep, persist: async () => {} });
+  assert.equal(out, 'failed');
+  assert.match(p.last_error, /may have posted/);
+});
+
+test('telegram-only posts go out without Instagram set up, and while Instagram is held', async () => {
+  const c = clock(T0 + 3600000 + 60000);
+  const store = newStore(c);
+  const p = mkPost({ id: 'tg-only', channels: ['telegram'] }); p.status = 'queued'; await store.savePost(p);
+  const ig1 = mkPost({ id: 'ig-one' }); ig1.status = 'queued'; await store.savePost(ig1);
+  await store.setAuthError({ at: new Date(c.now()).toISOString(), fp: null, message: 'expired' });
+  const env = { IG_API: 'instagram', TELEGRAM_CHAT_ID: '@x' }; // no Instagram token at all
+  const tg = fakeTg();
+  const s = await runDue({ store, env, now: c.now, sleep: c.sleep, tg });
+  assert.equal(s.published, 1);
+  assert.equal((await store.getPost('tg-only')).status, 'published');
+  assert.equal((await store.getPost('ig-one')).status, 'queued', 'Instagram post held, untouched');
+});
+
+test('telegram sender: album, long captions, big files uploaded, token never leaked', async () => {
+  const tg = fakeTg();
+  const album = mkPost({ type: 'carousel', channels: ['telegram'], media: [BASE + 'a.jpg', BASE + 'b.jpg'], caption: 'x'.repeat(1500) });
+  const r = await sendToTelegram(album, tg);
+  assert.equal(r.message_id, 1);
+  assert.equal(tg.calls[0][0], 'sendAlbum');
+  assert.equal(tg.calls[0][2], undefined, 'caption too long for the album');
+  assert.equal(tg.calls[1][0], 'sendText');
+
+  const seen = [];
+  const fetchImpl = async (url, init = {}) => {
+    const u = String(url);
+    if (init.method === 'HEAD') return new Response(null, { headers: { 'content-length': String(30 * 1048576) } });
+    if (!u.includes('api.telegram.org')) return new Response(new Uint8Array(10), { headers: { 'content-type': 'video/mp4' } });
+    seen.push({ u, form: init.body instanceof FormData });
+    return new Response(JSON.stringify({ ok: false, error_code: 403, description: 'Forbidden: bot SECRET-BOT is not a member' }), { status: 403 });
+  };
+  const client = tgClient({ token: 'SECRET-BOT', chatId: '@x', fetchImpl });
+  await assert.rejects(() => client.sendVideo({ url: BASE + 'big.mp4', kind: 'video' }, 'hi'), (e) => {
+    assert.equal(e.kind, 'permanent');
+    assert.match(e.message, /admin/);
+    assert.ok(!e.message.includes('SECRET-BOT'));
+    return true;
+  });
+  assert.equal(seen[0].form, true, '30 MB video is uploaded, not sent by URL');
 });

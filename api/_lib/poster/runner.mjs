@@ -1,5 +1,7 @@
 // One timer tick: publish what is due, check the daily limit, refresh the token weekly.
 import { igClient, dryRunClient, IgError } from './instagram.mjs';
+import { tgClient, dryRunTgClient, telegramConfigured } from './telegram.mjs';
+import { needsInstagram } from './publish.mjs';
 import { processPost } from './publish.mjs';
 import { decrypt, encrypt, fingerprint } from './crypto.mjs';
 import { isDryRun, graphHost, tokenRefreshes, RUN_BUDGET_MS, TOKEN_REFRESH_EVERY_MS, TOKEN_RETRY_MS } from './config.mjs';
@@ -56,7 +58,7 @@ async function maybeRefreshToken(store, env, ig, tok, nowMs) {
   }
 }
 
-export async function runDue({ store, env, fetchImpl = fetch, now = () => Date.now(), sleep, onlyId = null, ig: igOverride = null, waitMs, pollMs }) {
+export async function runDue({ store, env, fetchImpl = fetch, now = () => Date.now(), sleep, onlyId = null, ig: igOverride = null, tg: tgOverride = null, waitMs, pollMs }) {
   const started = now();
   const dry = isDryRun(env);
   const summary = { at: new Date(started).toISOString(), dry_run: Boolean(dry), due: 0, published: 0, waiting: 0, retry: 0, failed: 0, auth: 0, skipped: null, token: null };
@@ -68,28 +70,28 @@ export async function runDue({ store, env, fetchImpl = fetch, now = () => Date.n
   };
 
   const tok = await resolveToken(store, env);
-  if (!dry && !igOverride && (!tok.token || !env.IG_USER_ID)) {
-    summary.skipped = 'IG_ACCESS_TOKEN or IG_USER_ID not set';
-    return finish();
-  }
-  const ig = igOverride || (dry ? dryRunClient() : igClient({ userId: env.IG_USER_ID, token: tok.token, fetchImpl, host: graphHost(env), appSecret: env.META_APP_SECRET || '' }));
+  const igReady = Boolean(igOverride || dry || (tok.token && env.IG_USER_ID));
+  const ig = !igReady ? null : igOverride || (dry ? dryRunClient() : igClient({ userId: env.IG_USER_ID, token: tok.token, fetchImpl, host: graphHost(env), appSecret: env.META_APP_SECRET || '' }));
 
+  const tg = tgOverride || (dry ? dryRunTgClient() : telegramConfigured(env) ? tgClient({ token: env.TELEGRAM_BOT_TOKEN, chatId: env.TELEGRAM_CHAT_ID, fetchImpl }) : null);
+
+  // After Instagram rejected the token, posts that still need Instagram wait (Telegram-only posts go on).
+  let igHeld = false;
   const authErr = await store.getAuthError();
   if (authErr && authErr.fp !== tok.fp) await store.clearAuthError(); // a new token was pasted
-  else if (authErr && !onlyId) {
-    summary.skipped = 'access token rejected earlier; paste a new token or press "Try again" on the status page';
-    return finish();
-  }
+  else if (authErr && !onlyId) igHeld = true;
 
   const nowMs = now();
   const ids = onlyId ? [onlyId] : await store.dueIds(nowMs);
-  const posts = (await Promise.all(ids.map((id) => store.getPost(id)))).filter((p) => p
+  let posts = (await Promise.all(ids.map((id) => store.getPost(id)))).filter((p) => p
     && (p.status === 'queued' || p.status === 'publishing')
     && Date.parse(p.publish_at) <= nowMs
-    && (onlyId || !p.next_attempt_at || Date.parse(p.next_attempt_at) <= nowMs));
+    && (onlyId || !p.next_attempt_at || Date.parse(p.next_attempt_at) <= nowMs)
+    && !(igHeld && needsInstagram(p)));
   summary.due = posts.length;
+  if (igHeld) summary.skipped = 'Instagram token rejected earlier; posts that need Instagram are held. Paste a new token or press "Try again"';
 
-  if (posts.length) {
+  if (ig && posts.some(needsInstagram)) {
     try {
       const q = await ig.publishingLimit();
       const d = q?.data?.[0];
@@ -97,22 +99,22 @@ export async function runDue({ store, env, fetchImpl = fetch, now = () => Date.n
         const quota = { usage: Number(d.quota_usage) || 0, total: Number(d.config?.quota_total) || 50, at: new Date(nowMs).toISOString() };
         await store.setQuota(quota);
         if (quota.usage >= quota.total) {
-          summary.skipped = 'Instagram daily publishing limit reached; will try next run';
-          return finish();
+          summary.skipped = 'Instagram daily publishing limit reached; posts that need Instagram wait for the next run';
+          posts = posts.filter((p) => !needsInstagram(p));
         }
       }
     } catch (e) {
       if (e instanceof IgError && e.kind === 'auth') {
         await store.setAuthError({ at: new Date(nowMs).toISOString(), fp: tok.fp, message: e.message });
         summary.auth = 1;
-        summary.skipped = 'access token rejected';
-        return finish();
+        summary.skipped = 'access token rejected; posts that need Instagram are held';
+        posts = posts.filter((p) => !needsInstagram(p));
       }
       // otherwise carry on; publishing will surface any real problem
     }
   }
 
-  const ctx = { ig, now, sleep, waitMs, pollMs, persist: (p) => store.savePost(p) };
+  const ctx = { ig, tg, tgChatId: env.TELEGRAM_CHAT_ID || '', now, sleep, waitMs, pollMs, persist: (p) => store.savePost(p) };
   for (const candidate of posts) {
     if (now() - started > RUN_BUDGET_MS) break;
     if (!(await store.lock(candidate.id))) continue;
@@ -132,7 +134,7 @@ export async function runDue({ store, env, fetchImpl = fetch, now = () => Date.n
     }
   }
 
-  if (tokenRefreshes(env) && (!dry || igOverride)) summary.token = await maybeRefreshToken(store, env, ig, tok, now());
+  if (tokenRefreshes(env) && ig && (!dry || igOverride)) summary.token = await maybeRefreshToken(store, env, ig, tok, now());
   else if (!tokenRefreshes(env)) summary.token = 'not needed';
   return finish();
 }

@@ -11,11 +11,11 @@ import { STATUSES } from './config.mjs';
 
 export function publicView(p) {
   return {
-    id: p.id, type: p.type, status: p.status,
+    id: p.id, type: p.type, channels: p.channels || ['instagram'], status: p.status,
     publish_at: p.publish_at, publish_at_eat: formatEat(p.publish_at),
     media: p.media, caption: p.caption, cover_url: p.cover_url, share_to_feed: p.share_to_feed, note: p.note,
     attempts: p.attempts, next_attempt_at: p.next_attempt_at, last_error: p.last_error,
-    permalink: p.permalink, published_at: p.published_at,
+    permalink: p.permalink, ig_published_at: p.ig_published_at || null, telegram: p.tg || null, published_at: p.published_at,
     created_by: p.created_by, created_at: p.created_at, approved_at: p.approved_at,
     history: p.history,
   };

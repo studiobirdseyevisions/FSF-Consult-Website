@@ -1,6 +1,6 @@
 // Checks a post sent by an agent and turns it into a stored post record.
 import {
-  TYPES, CAROUSEL_MAX, CAPTION_MAX, HASHTAG_MAX, MENTION_MAX, ALT_MAX,
+  TYPES, CHANNELS, CAROUSEL_MAX, CAPTION_MAX, HASHTAG_MAX, MENTION_MAX, ALT_MAX,
   IMAGE_MAX_BYTES, REEL_MAX_BYTES, STORY_VIDEO_MAX_BYTES, mediaPrefix,
 } from './config.mjs';
 import { parseZoned } from './time.mjs';
@@ -72,6 +72,21 @@ export function normalizePost(input, { env = {}, now = Date.now(), createdBy = '
     if (input.share_to_feed === false) shareToFeed = false;
   }
 
+  let channels = input.channels === undefined ? ['instagram'] : input.channels;
+  if (!Array.isArray(channels) || !channels.length || channels.some((c) => !CHANNELS.includes(c))) {
+    errors.push(`channels must be a list of: ${CHANNELS.join(', ')}`);
+    channels = [];
+  }
+  channels = [...new Set(channels)];
+  if (type === 'story' && channels.includes('telegram')) {
+    warnings.push('telegram dropped: Telegram channels have no stories');
+    channels = channels.filter((c) => c !== 'telegram');
+    if (!channels.length) errors.push('stories can only go to Instagram');
+  }
+  if (channels.includes('telegram') && !(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID)) {
+    warnings.push("Telegram isn't set up yet; the Telegram part will fail unless it is set up before the post time");
+  }
+
   const note = typeof input.note === 'string' ? input.note.slice(0, 500) : '';
   const by = typeof input.created_by === 'string' ? input.created_by.slice(0, 32) : createdBy;
 
@@ -81,12 +96,12 @@ export function normalizePost(input, { env = {}, now = Date.now(), createdBy = '
     errors,
     warnings,
     post: {
-      id, type, publish_at: publishAt,
+      id, type, channels, publish_at: publishAt,
       media: media.map((m) => ({ url: m.url, kind: m.kind, alt: m.alt })),
       caption, cover_url: coverUrl, share_to_feed: shareToFeed, note,
       status: 'needs_approval', attempts: 0, next_attempt_at: null,
       container_id: null, container_created_at: null, child_ids: [],
-      media_id: null, permalink: null, last_error: null, published_at: null,
+      media_id: null, permalink: null, ig_published_at: null, tg: null, last_error: null, published_at: null,
       created_by: by, created_at: iso, approved_at: null,
       history: [{ at: iso, event: `added by ${by}` }],
     },
