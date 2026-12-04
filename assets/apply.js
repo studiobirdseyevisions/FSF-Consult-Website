@@ -11,9 +11,8 @@
   const APPLY_LINK = 'https://link.unicaf.org/fsfwa';
   const SHEET = 'https://script.google.com/macros/s/AKfycbxrtbl-E2Rv7o9htQPBmwVX5n3tqvkfEoLr5PPU3yhsClYQeSZq_7_OOcGBT4_51nipuw/exec';
 
-  // Turn on (true) once the new sheet script (fsf-enquiries.gs) is installed, so clicks land in
-  // their own "Apply clicks" tab instead of mixing with enquiries.
-  const COUNT_CLICKS = false;
+  // On since 4 Dec 2026: the sheet script (version 2) files clicks in their own "Apply clicks" tab.
+  const COUNT_CLICKS = true;
 
   function count(course) {
     if (!COUNT_CLICKS) return;
