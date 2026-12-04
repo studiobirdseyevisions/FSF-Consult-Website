@@ -11,7 +11,7 @@
   <!-- Font loads without holding up the page: text shows at once in a fallback font, then swaps. -->
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap"></noscript>
-  <script>(function(d){var c=d.documentElement.classList,n=navigator,k=n.connection||{};c.add("js");if(k.saveData||/(^|-)2g$/.test(k.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))c.add("lite")})(document)</script>
+  <script>(function(d){var c=d.documentElement.classList,n=navigator,k=n.connection||{};c.add("js");if(k.saveData||/(^|-)2g$/.test(k.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))c.add("lite");if(n.deviceMemory&&n.deviceMemory<=4)c.add("calm")})(document)</script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FSF Consultancy">
   <meta property="og:title" content="Explore 41 Unicaf programmes — FSF Consultancy">
@@ -126,6 +126,7 @@
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
+  <link rel="stylesheet" href="assets/glass.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>

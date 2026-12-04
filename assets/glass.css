@@ -1,0 +1,101 @@
+/* FSF glass finish, shared by both pages. Loaded after each page's own styles.
+ *
+ * One rule: glass is for things that float (the FSF mark, the menu, photo captions, pop-ups).
+ * Anything people read or fill in stays solid.
+ *
+ * The big glass mark is a picture, so it costs phones nothing to draw. Live blur is only used on the
+ * menu, captions and behind pop-ups, and is off for data saver, older phones (.lite) and 4 GB phones (.calm).
+ */
+:root{
+  --night:#0a0b18;
+  --rim:inset 0 1px 0 #ffffff5c,inset 0 0 0 1px #ffffff1f,inset 0 -1px 0 #8fa6ff33;
+  --sheen:linear-gradient(170deg,#c3ceff24 0%,#c3ceff0a 38%,transparent 70%);
+  --slats:linear-gradient(111deg,transparent 46%,#2842a038 50%,#2842a052 55%,transparent 60%,transparent 66%,#c9d3ff26 66.5%,#c9d3ff26 67%,transparent 67.6%,#2842a030 72%,#2842a047 80%,transparent 88%);
+}
+
+/* Menu */
+.nav,.nav.scrolled{border:0}
+.nav{background:var(--sheen),#0d0e1fe0;box-shadow:var(--rim),0 14px 40px #05061266}
+.nav.scrolled{background:var(--sheen),#0d0e1fee;box-shadow:var(--rim),0 14px 40px #0506124d}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html:not(.lite):not(.calm) .nav{-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);background:var(--sheen),#0d0e1f70}
+  html:not(.lite):not(.calm) .nav.scrolled{background:var(--sheen),#12163ad6}
+}
+.language-toggle{border-color:transparent;background:#8fa6ff1f;box-shadow:var(--rim)}
+.nav-cta,.top-cta{background:linear-gradient(180deg,#3450b5,#2842a0 70%);box-shadow:inset 0 1px 0 #ffffff66,inset 0 0 0 1px #ffffff1f}
+.nav-cta:hover,.top-cta:hover{background:linear-gradient(180deg,#4a68d6,#3552bd)}
+
+/* Hero: the FSF mark in glass */
+.hero{background:var(--night) url("glass-hero.webp") no-repeat right center/cover}
+.hero:after,.hero .orbit{display:none}
+.hero h1{text-wrap:balance}
+.lite .hero{background:radial-gradient(ellipse at 82% 24%,#2842a0 0%,transparent 52%),var(--night)}
+@media(min-width:761px){
+  .hero h1{font-size:clamp(46px,6.4vw,108px);max-width:46vw}
+  .hero:not(:has(.hero-copy)) h1{font-size:clamp(42px,5.4vw,88px);line-height:.98}
+  .hero p{max-width:min(42vw,540px)}
+}
+
+/* Buttons: solid colour, polished edge */
+.button,.sch-btn,.submit-enquiry,.ask-go,.contact-strip a{box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 1px #ffffff14}
+.button:not(.button-light):not(.button-ghost):not(.button-whatsapp),.submit-enquiry,.ask-go{background:linear-gradient(180deg,#3450b5,#2842a0 70%)}
+.button:not(.button-light):not(.button-ghost):not(.button-whatsapp):hover,.submit-enquiry:hover,.ask-go:hover{background:linear-gradient(180deg,#2d449f,#1d3180)}
+.button-light,.sch-btn:not(.sch-btn-ghost){background:linear-gradient(180deg,#fff,#e9eaf3)}
+.hero .button-ghost,.hero-jump,.sch-btn-ghost{border-color:transparent;background:var(--sheen),#8fa6ff1a;box-shadow:var(--rim)}
+.hero .button-ghost:hover,.hero-jump:hover{background:var(--sheen),#8fa6ff3d;border-color:transparent}
+
+/* Light sections: panes with a bright edge and a navy shadow */
+.step,.course-card{border-color:#2842a02b;background:linear-gradient(160deg,#fff,#f6f6fa 55%,#eceef7);box-shadow:inset 0 1px 0 #fff,0 18px 40px -26px #25285e73}
+.course-card:hover,.course-card:focus-visible{background:linear-gradient(160deg,#fff,#f1f3fc)}
+.step:before,.sch-steps li:before{background:linear-gradient(180deg,#3450b5,#2842a0 70%);box-shadow:inset 0 1px 0 #ffffff66}
+
+/* Dark sections: the same night and the same slats of light as the hero */
+.contact{background:var(--slats),var(--night)}
+.contact-direct .text-link{color:#f0efef}
+.sch-cta .sch-btn-ghost{background:#16204fa6}
+.sch-cta .sch-btn-ghost:hover{background:#16204fe0}
+.form{box-shadow:inset 0 1px 0 #fff,0 40px 80px -40px #000}
+.scholarship{background:linear-gradient(180deg,transparent 180px,var(--night) 620px),var(--slats) top/100% 760px no-repeat,var(--night)}
+.sch-card,.sch-steps-wrap{border-color:transparent;background:linear-gradient(160deg,#7f98ff2e,#4f69d612 45%,#7f98ff1c);box-shadow:var(--rim)}
+.sch-highlights li,.sch-cta{background:linear-gradient(160deg,#3a56c0,#2842a0 48%,#233a90);box-shadow:inset 0 1px 0 #ffffff5c,inset 0 0 0 1px #ffffff1a}
+footer{background:var(--night)}
+
+/* Captions on photos */
+.campus-gallery-grid figcaption{background:var(--sheen),#0d0e1fc4;box-shadow:var(--rim);border-radius:999px;padding:10px 15px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html:not(.lite):not(.calm) .campus-gallery-grid figcaption{-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);background:var(--sheen),#0d0e1f8f}
+  html:not(.lite):not(.calm) dialog::backdrop{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#0a0b1899}
+}
+.modal-head,.ask-head{background:linear-gradient(160deg,#3a56c0,#2842a0 48%,#233a90);box-shadow:inset 0 1px 0 #ffffff5c}
+
+/* Upright tablets: the mark sits above the words, not behind them */
+@media(min-width:761px) and (max-width:1024px) and (orientation:portrait){
+  html:not(.lite) .hero{background:linear-gradient(180deg,transparent 380px,var(--night) 640px),url("glass-hero.webp") no-repeat right top/auto 660px,var(--night)}
+  html:not(.lite) .hero .hero-copy,html:not(.lite) .hero:not(:has(.hero-copy)){padding-top:440px}
+  .hero h1,.hero:not(:has(.hero-copy)) h1{font-size:clamp(56px,8.4vw,84px);max-width:none}
+  .hero p{max-width:560px}
+}
+/* Phones held sideways */
+@media(min-width:761px) and (max-height:500px){
+  html:not(.lite) .hero{background:linear-gradient(180deg,transparent 280px,var(--night) 460px),url("glass-hero.webp") no-repeat right top/auto 470px,var(--night)}
+  .hero .hero-copy,.hero:not(:has(.hero-copy)){padding-top:120px}
+  .hero h1,.hero:not(:has(.hero-copy)) h1{font-size:46px}
+}
+@media(max-width:760px){
+  .hero{background:var(--night) url("glass-hero-phone.webp") no-repeat top center/100% auto}
+  .hero .hero-copy{padding-top:352px;padding-bottom:48px}
+  .hero:not(:has(.hero-copy)){padding-top:344px}
+  html.lite .hero .hero-copy{padding-top:180px}
+  html.lite .hero:not(:has(.hero-copy)){padding-top:190px}
+  .lite .hero,.lite .hero:not(:has(.hero-copy)){background:radial-gradient(ellipse at 82% 14%,#2842a0 0%,transparent 52%),var(--night)}
+  .campus-gallery-grid figcaption{border-radius:14px;padding:8px 12px}
+  .nav-links{background:linear-gradient(170deg,#fff,#eef0f8);border-color:transparent;box-shadow:inset 0 1px 0 #fff,0 24px 60px #05061266}
+}
+@media(max-width:760px) and (max-height:760px){
+  .hero .hero-copy{padding-top:318px}
+  .hero:not(:has(.hero-copy)){padding-top:312px}
+}
+@media(prefers-reduced-transparency:reduce){
+  html .nav,html .nav.scrolled,html .campus-gallery-grid figcaption{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0d0e1f!important}
+}
+@media(prefers-contrast:more){.nav,.hero .button-ghost,.hero-jump,.language-toggle{border:1px solid #f0efef}}
