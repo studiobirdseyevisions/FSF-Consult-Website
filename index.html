@@ -244,6 +244,16 @@
     }
     [lang="am"] .eyebrow,[lang="am"] .section-tag{letter-spacing:.02em;text-transform:none}
     [lang="am"] h1,[lang="am"] h2,[lang="am"] h3{letter-spacing:0;line-height:1.15}
+    /* Slim "Apply now" bar, phones only. The fixed menu and the page start move down to make room. */
+    .apply-bar{display:none}
+    @media(max-width:760px){
+      .apply-bar{position:fixed;inset:0 0 auto 0;z-index:21;height:44px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--paper);font-size:14px;font-weight:650;line-height:1.2;white-space:nowrap}
+      .apply-bar b{padding:6px 12px;border-radius:999px;background:var(--paper);color:var(--navy);font-size:13px;font-weight:750}
+      .apply-bar:focus-visible{outline:2px solid var(--paper);outline-offset:-4px}
+      .nav{top:52px}
+      html{scroll-padding-top:130px}
+      .hero-copy{padding-top:180px}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.reveal,.js .reveal,.js .how .step,.js .how .step:before{opacity:1;transform:none}.steps:after{transform:none!important}.form-status .tick path{stroke-dashoffset:0}}
   </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
@@ -253,6 +263,7 @@
   The WhatsApp buttons stay hidden until a number is set.
 -->
 <body data-whatsapp="">
+  <a class="apply-bar" data-apply href="https://link.unicaf.org/fsfwa"><span data-en="Up to 82% scholarship" data-am="እስከ 82% ስኮላርሺፕ">Up to 82% scholarship</span><b data-en="Apply now ↗" data-am="አሁን ያመልክቱ ↗">Apply now ↗</b></a>
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#top" aria-label="FSF home"><img src="assets/fsf-logo-white.svg" alt="FSF Consultancy"></a>
     <div class="nav-links" id="nav-links">

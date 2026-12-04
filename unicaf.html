@@ -114,11 +114,22 @@
     .hero-links .hero-jump{margin-top:0}
     @media(max-width:900px){.sch-grid,.sch-steps{grid-template-columns:1fr}}
     @media(max-width:620px){.sch-cta{align-items:flex-start;flex-direction:column}.sch-btn{white-space:normal}}
+    /* Slim "Apply now" bar, phones only. The fixed menu and the page start move down to make room. */
+    .apply-bar{display:none}
+    @media(max-width:760px){
+      .apply-bar{position:fixed;inset:0 0 auto 0;z-index:21;height:44px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--paper);font-size:14px;font-weight:650;line-height:1.2;white-space:nowrap}
+      .apply-bar b{padding:6px 12px;border-radius:999px;background:var(--paper);color:var(--navy);font-size:13px;font-weight:750}
+      .apply-bar:focus-visible{outline:2px solid var(--paper);outline-offset:-4px}
+      .nav{top:52px}
+      .hero{padding-top:calc(146px + clamp(48px,7vw,90px))}
+      .catalogue,.scholarship{scroll-margin-top:124px}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <a class="apply-bar" data-apply href="https://link.unicaf.org/fsfwa"><span data-en="Up to 82% scholarship" data-am="እስከ 82% ስኮላርሺፕ">Up to 82% scholarship</span><b data-en="Apply now ↗" data-am="አሁን ያመልክቱ ↗">Apply now ↗</b></a>
   <header class="top nav">
     <a class="brand" href="index.html" aria-label="FSF home"><img src="assets/fsf-logo-white.svg" alt="FSF Consultancy"></a>
     <div class="top-right">
