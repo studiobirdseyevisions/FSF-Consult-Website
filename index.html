@@ -103,10 +103,10 @@
     .facts strong{font-weight:760}
     .scholarship-note{margin-top:22px!important;padding:16px 18px;border-left:3px solid var(--navy);background:#2842a00d;border-radius:0 12px 12px 0}
     .unicaf .actions{margin-top:26px}
-    .home-banner{display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
-    .home-banner:hover{transform:translateY(-3px);box-shadow:0 16px 40px #14141430}
-    .home-banner img{display:block;width:100%;height:auto}
-    @media(min-width:901px){.home-banner{width:min(100%,720px);margin-left:auto}}
+    .signing{margin:0}
+    .signing img{display:block;width:100%;height:auto;border-radius:18px}
+    .signing figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+    @media(min-width:901px){.signing{width:calc((100% - clamp(24px,6vw,84px))*.65);margin-left:auto}}
     .text-link{display:inline-flex;align-items:center;padding:15px 6px;font-size:14px;font-weight:750;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
     .text-link:hover{text-decoration-thickness:2px}
     .campus{position:relative;margin:0;overflow:hidden;border-radius:18px;background:var(--ink)}
@@ -192,7 +192,7 @@
     }
 
     /* M3 buttons answer the finger: quick press, arrow nudge */
-    .button:active,.nav-cta:active,.text-link:active,.home-banner:active{transform:scale(.97);transition-duration:.08s}
+    .button:active,.nav-cta:active,.text-link:active{transform:scale(.97);transition-duration:.08s}
     .button .arrow{display:inline-block;transition:transform .25s var(--ease-out)}
     .button:hover .arrow{transform:translateX(4px)}
     .button:hover .arrow-down{transform:translateY(3px)}
@@ -348,9 +348,10 @@
             </div>
           </div>
         </div>
-        <!-- HIDDEN BANNER: it says 82% for doctorates, but the limit is 75%. To bring it back, put the new artwork in assets/ under the same file names, then delete this line and the END line.
-        <button type="button" class="home-banner" data-apply aria-label="Apply for the Unicaf Scholarship of up to 82%"><picture><source srcset="assets/unicaf-fsf-scholarship-banner.webp" type="image/webp"><img src="assets/unicaf-fsf-scholarship-banner.png" width="1201" height="629" loading="lazy" decoding="async" alt="Unicaf in partnership with FSF Consultancy: up to an 82% Unicaf Scholarship. Study online for an internationally recognised bachelor's, master's or doctoral degree. Apply now."></picture></button>
-        END HIDDEN BANNER -->
+        <figure class="signing">
+          <picture><source srcset="assets/fsf-unicaf-signing.webp" type="image/webp"><img src="assets/fsf-unicaf-signing.jpg" width="1440" height="666" loading="lazy" decoding="async" alt="Four people from FSF Consultancy and Unicaf smiling at the partnership signing, one holding the signed paper."></picture>
+          <figcaption data-en="FSF and Unicaf University sign their partnership" data-am="FSF እና Unicaf ዩኒቨርሲቲ የአጋርነት ስምምነት ሲፈራረሙ">FSF and Unicaf University sign their partnership</figcaption>
+        </figure>
       </div>
     </section>
 
