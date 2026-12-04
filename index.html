@@ -95,7 +95,7 @@
 
     /* Unicaf */
     .unicaf{padding:clamp(70px,9vw,110px) clamp(22px,7vw,96px);background:#e6e5ea}
-    .unicaf-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,6vw,84px);align-items:start;margin-bottom:34px}
+    .unicaf-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
     .unicaf-mark img{display:block;width:min(220px,100%);height:auto;padding:12px 14px;background:var(--paper);border-radius:12px}
     .unicaf-copy p{max-width:680px;font-size:17px;line-height:1.65;margin:20px 0 0;color:var(--muted)}
     .facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
@@ -103,10 +103,9 @@
     .facts strong{font-weight:760}
     .scholarship-note{margin-top:22px!important;padding:16px 18px;border-left:3px solid var(--navy);background:#2842a00d;border-radius:0 12px 12px 0}
     .unicaf .actions{margin-top:26px}
-    .signing{margin:0}
+    .signing{margin:24px 0 0}
     .signing img{display:block;width:100%;height:auto;border-radius:18px}
     .signing figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
-    @media(min-width:901px){.signing{width:calc((100% - clamp(24px,6vw,84px))*.65);margin-left:auto}}
     .text-link{display:inline-flex;align-items:center;padding:15px 6px;font-size:14px;font-weight:750;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
     .text-link:hover{text-decoration-thickness:2px}
     .campus{position:relative;margin:0;overflow:hidden;border-radius:18px;background:var(--ink)}
@@ -331,7 +330,13 @@
     <section class="unicaf reveal" id="unicaf" aria-labelledby="unicaf-title">
       <div class="wrap">
         <div class="unicaf-head">
+          <div class="unicaf-side">
           <div class="unicaf-mark"><img src="assets/unicaf-university-logo.png" alt="Unicaf University" loading="lazy"></div>
+        <figure class="signing">
+          <picture><source srcset="assets/fsf-unicaf-signing.webp" type="image/webp"><img src="assets/fsf-unicaf-signing.jpg" width="1440" height="666" loading="lazy" decoding="async" alt="Four people from FSF Consultancy and Unicaf smiling at the partnership signing, one holding the signed paper."></picture>
+          <figcaption data-en="FSF and Unicaf University sign their partnership" data-am="FSF እና Unicaf ዩኒቨርሲቲ የአጋርነት ስምምነት ሲፈራረሙ">FSF and Unicaf University sign their partnership</figcaption>
+        </figure>
+          </div>
           <div class="unicaf-copy">
             <div class="section-tag brand-case" data-en="Unicaf University · Zambia" data-am="Unicaf ዩኒቨርሲቲ · ዛምቢያ">Unicaf University · Zambia</div>
             <h2 id="unicaf-title" data-en="A flexible way to *move your future forward.*" data-am="ወደፊት ለመራመድ *ተለዋዋጭ መንገድ።*">A flexible way to <em>move your future forward.</em></h2>
@@ -348,10 +353,6 @@
             </div>
           </div>
         </div>
-        <figure class="signing">
-          <picture><source srcset="assets/fsf-unicaf-signing.webp" type="image/webp"><img src="assets/fsf-unicaf-signing.jpg" width="1440" height="666" loading="lazy" decoding="async" alt="Four people from FSF Consultancy and Unicaf smiling at the partnership signing, one holding the signed paper."></picture>
-          <figcaption data-en="FSF and Unicaf University sign their partnership" data-am="FSF እና Unicaf ዩኒቨርሲቲ የአጋርነት ስምምነት ሲፈራረሙ">FSF and Unicaf University sign their partnership</figcaption>
-        </figure>
       </div>
     </section>
 
