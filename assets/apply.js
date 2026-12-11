@@ -8,7 +8,7 @@
  * To change the tracking link, edit APPLY_LINK below — it is the only place it lives.
  */
 (function () {
-  const APPLY_LINK = 'https://link.unicaf.org/fsfwa';
+  const APPLY_LINK = 'https://link.unicaf.org/fsfw';
   const SHEET = 'https://script.google.com/macros/s/AKfycbxrtbl-E2Rv7o9htQPBmwVX5n3tqvkfEoLr5PPU3yhsClYQeSZq_7_OOcGBT4_51nipuw/exec';
 
   // On since 4 Dec 2026: the sheet script (version 2) files clicks in their own "Apply clicks" tab.
