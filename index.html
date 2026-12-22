@@ -3,453 +3,385 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141414">
+  <meta name="theme-color" content="#0a0b18">
   <link rel="icon" type="image/svg+xml" href="assets/fsf-favicon.svg">
-  <meta name="description" content="FSF helps students choose a Unicaf University course, apply, and ask about scholarships, from the first question to the first class.">
+  <meta name="description" content="Study at Unicaf University, Zambia. Up to 82% Unicaf scholarship on tuition for bachelor's and master's degrees. Leave your details and FSF Consultancy, Unicaf's official partner, applies for you.">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <!-- Font loads without holding up the page: text shows at once in a fallback font, then swaps. -->
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap"></noscript>
   <script>(function(d){var c=d.documentElement.classList,n=navigator,k=n.connection||{};c.add("js");if(k.saveData||/(^|-)2g$/.test(k.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))c.add("lite");if(n.deviceMemory&&n.deviceMemory<=4)c.add("calm")})(document)</script>
+  <link rel="preload" as="image" href="assets/unicaf-campus-aerial-720.webp" type="image/webp" media="(max-width:760px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/unicaf-campus-aerial-1600.webp" type="image/webp" media="(min-width:761px)" fetchpriority="high">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FSF Consultancy">
-  <meta property="og:title" content="FSF — Your degree, with FSF beside you">
-  <meta property="og:description" content="FSF helps students choose a Unicaf University course, apply, and ask about scholarships of up to 82%, from the first question to the first class.">
+  <meta property="og:title" content="Study at Unicaf University. We can apply for you.">
+  <meta property="og:description" content="Up to 82% Unicaf scholarship on tuition. Bachelor's · Master's. Leave your details and FSF Consultancy, official partner of Unicaf University, Zambia, applies for you.">
   <meta property="og:url" content="https://fsfconsult.vercel.app/">
-  <meta property="og:image" content="https://fsfconsult.vercel.app/assets/unicaf-fsf-scholarship-banner.png">
-  <meta property="og:image:width" content="1201">
-  <meta property="og:image:height" content="629">
-  <meta property="og:image:alt" content="Unicaf in partnership with FSF Consultancy: up to an 82% Unicaf Scholarship.">
+  <meta property="og:image" content="https://fsfconsult.vercel.app/assets/unicaf-campus-aerial-1600.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Aerial view of the Unicaf University campus in Zambia.">
   <meta name="twitter:card" content="summary_large_image">
-  <title>FSF — Your degree, with FSF beside you</title>
+  <title>Study at Unicaf University. We can apply for you.</title>
   <style>
-    :root{--navy:#2842a0;--ink:#141414;--muted:#3a3a3a;--paper:#f0efef;--line:#2842a040;--sans:'General Sans','Avenir Next',Arial,sans-serif}
+    :root{--navy:#2842a0;--ink:#141414;--muted:#3a3a3a;--paper:#f0efef;--line:#2842a040;--night:#0a0b18;--sans:'General Sans','Avenir Next',Arial,sans-serif;--ease-out:cubic-bezier(.2,.7,.2,1)}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
     button,a{-webkit-tap-highlight-color:transparent}
     ::selection{background:var(--navy);color:var(--paper)}
     :focus-visible{outline:2px solid var(--navy);outline-offset:3px}
-    .nav :focus-visible,.hero :focus-visible,.ticker :focus-visible,.contact :focus-visible,footer :focus-visible{outline-color:var(--paper)}
-    .contact .form :focus-visible{outline-color:var(--navy)}
+    .lead :focus-visible,.fsf :focus-visible,footer :focus-visible,.float-cta:focus-visible{outline-color:var(--paper)}
+    .lead .apply-form :focus-visible{outline-color:var(--navy)}
     em{font-style:normal;font-weight:520}
+    [hidden]{display:none!important}
     .section-tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--navy)}
     .wrap{max-width:1180px;margin:0 auto}
-
-    /* Nav — fixed so it is always reachable */
-    .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(1160px,calc(100% - 32px));height:70px;padding:0 clamp(16px,2.4vw,30px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(20,20,20,.92);border:1px solid #f0efef30;border-radius:999px;color:var(--paper);transition:background .25s,box-shadow .25s}
-    .nav.scrolled{background:rgba(20,20,20,.97);box-shadow:0 10px 34px #14141440}
-    .brand{display:inline-flex;align-items:center}.brand img{display:block;width:58px;height:40px;object-fit:contain}
-    .nav-links{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px);font-size:14px}
-    .nav-links a{transition:opacity .2s}.nav-links a:hover{opacity:.72}
-    .nav-cta{padding:11px 17px;border-radius:999px;background:var(--navy);color:var(--paper);font-weight:700}
-    .nav-cta:hover{opacity:1!important;background:#3552bd}
-    .nav-right{display:flex;align-items:center;gap:10px}
-    .language-toggle,.menu-toggle{font:inherit;cursor:pointer;color:var(--paper);background:transparent}
-    .language-toggle{border:1px solid #f0efef90;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
-    .menu-toggle{display:none;border:0;font-size:13px;font-weight:750;padding:10px 4px}
-
-    /* Hero */
-    .hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;background:radial-gradient(ellipse at 78% 30%,#2842a0 0%,transparent 48%),linear-gradient(135deg,#141414 8%,#2d2d2d 100%);color:var(--paper);overflow:hidden}
-    .hero:after{content:"";position:absolute;inset:0;background:url("assets/fsf-logo-white.svg") no-repeat right 6% center / min(64vw,860px);opacity:.08;pointer-events:none}
-    .hero-copy{position:relative;z-index:1;width:min(100%,1080px);padding:190px clamp(24px,8vw,120px) clamp(64px,10vh,110px)}
-    .eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
-    .eyebrow:before{content:"";height:1px;width:30px;background:currentColor}
-    .hero h1{font-size:clamp(50px,8.4vw,120px);line-height:.92;letter-spacing:-.065em;font-weight:760;margin:24px 0 24px;max-width:1000px}
-    .hero p{font-size:clamp(17px,1.6vw,20px);line-height:1.55;max-width:560px;margin:0 0 30px}
-    .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    .button{display:inline-flex;align-items:center;gap:18px;padding:15px 20px;border-radius:12px;border:1px solid transparent;background:var(--navy);color:var(--paper);font:inherit;font-size:14px;font-weight:750;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}
-    .button:hover{transform:translateY(-2px);background:var(--ink)}
-    .button .arrow{font-size:18px;line-height:1}
-    .button-light{background:var(--paper);color:var(--navy)}.button-light:hover{background:#fff;color:var(--navy)}
-    .button-ghost{background:transparent;border-color:currentColor}.button-ghost:hover{background:var(--navy);border-color:var(--navy);color:var(--paper)}
-    .unicaf .button-ghost,.faq .button-ghost{color:var(--navy)}
-    .unicaf .button-ghost:hover,.faq .button-ghost:hover{color:var(--paper)}
-    [hidden]{display:none!important}
-    .brand-case{text-transform:none!important;letter-spacing:.04em!important}
-    .button-whatsapp{background:#1f8f4e}.button-whatsapp:hover{background:#176b3a}
-    .partner{margin-top:clamp(40px,7vh,72px);display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
-    .partner img{height:34px;width:auto;padding:6px 9px;background:var(--paper);border-radius:8px}
-
-    /* Ticker */
-    .ticker{overflow:hidden;background:var(--navy);color:var(--paper);padding:12px 0}
-    .ticker-track{display:flex;width:max-content;animation:ticker 40s linear infinite}
-    .ticker:hover .ticker-track,.ticker.offscreen .ticker-track{animation-play-state:paused}
-    .ticker-track a{display:flex;align-items:center;gap:36px;padding:0 24px;font-size:14px;font-weight:650;white-space:nowrap}
-    .ticker-track a:after{content:"✳";font-size:14px;opacity:.7}
-    @keyframes ticker{to{transform:translateX(-50%)}}
-
-    /* How it works */
-    .how{padding:clamp(80px,10vw,130px) clamp(22px,7vw,96px)}
-    .how-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:clamp(34px,5vw,56px);flex-wrap:wrap}
-    .how h2,.unicaf h2,.business h2,.contact h2,.faq h2{font-size:clamp(36px,5.4vw,68px);line-height:.98;letter-spacing:-.055em;font-weight:720;margin:16px 0 0}
-    .how-head p{max-width:420px;font-size:17px;line-height:1.6;color:var(--muted);margin:0}
-    .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}
-    .step{position:relative;padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:18px;background:#fff6;counter-increment:step}
-    .step:before{content:counter(step);display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--paper);font-weight:760;font-size:20px;margin-bottom:28px}
-    .step h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.035em;line-height:1.1;margin:0 0 12px}
-    .step p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
-    .how-cta{margin-top:30px}
-
-    /* Unicaf */
-    .unicaf{padding:clamp(70px,9vw,110px) clamp(22px,7vw,96px);background:#e6e5ea}
-    .unicaf-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-    .unicaf-mark img{display:block;width:min(220px,100%);height:auto;padding:12px 14px;background:var(--paper);border-radius:12px}
-    .unicaf-copy p{max-width:680px;font-size:17px;line-height:1.65;margin:20px 0 0;color:var(--muted)}
-    .facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
-    .facts li{padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--navy);background:var(--paper)}
-    .facts strong{font-weight:760}
-    .scholarship-note{margin-top:22px!important;padding:16px 18px;border-left:3px solid var(--navy);background:#2842a00d;border-radius:0 12px 12px 0}
-    .unicaf .actions{margin-top:26px}
-    .signing{margin:24px 0 0}
-    .signing img{display:block;width:100%;height:auto;border-radius:18px}
-    .signing figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
-    .text-link{display:inline-flex;align-items:center;padding:15px 6px;font-size:14px;font-weight:750;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+    h2{font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.05em;font-weight:720;margin:14px 0 0}
+    .button{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 20px;border-radius:12px;border:1px solid transparent;background:var(--navy);color:var(--paper);font:inherit;font-size:16px;font-weight:750;cursor:pointer;transition:transform .25s,background .25s}
+    .button .arrow{display:inline-block;font-size:18px;line-height:1;transition:transform .25s var(--ease-out)}
+    .button:hover .arrow{transform:translateX(4px)}
+    .button:active{transform:scale(.97);transition-duration:.08s}
+    .text-link{display:inline-flex;align-items:center;padding:12px 2px;font-size:15px;font-weight:750;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
     .text-link:hover{text-decoration-thickness:2px}
-    .campus{position:relative;margin:0;overflow:hidden;border-radius:18px;background:var(--ink)}
-    .campus img{width:100%;height:clamp(240px,38vw,480px);display:block;object-fit:cover;object-position:center 53%}
-    .campus figcaption{position:absolute;right:16px;bottom:16px;padding:10px 14px;background:#141414d9;color:var(--paper);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:8px}
 
-    /* Business */
-    .business{padding:clamp(70px,9vw,110px) clamp(22px,7vw,96px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,80px);align-items:end}
-    .business p{font-size:17px;line-height:1.65;color:var(--muted);max-width:560px;margin:20px 0 0}
-    .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
-    .chips{gap:10px 24px}
-    .chips span{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-size:15px;font-weight:600}
-    .chips span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--navy)}
-    .business .button{justify-self:start}
+    /* 1. First screen: Unicaf campus, Unicaf logo, headline and the form */
+    .lead{position:relative;background:var(--night);color:var(--paper);overflow:hidden}
+    .lead-photo{position:absolute;inset:0;margin:0}
+    .lead-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+    .lead-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0b18f0 0%,#0a0b18c8 40%,#0a0b1866 68%,#0a0b1833 100%),linear-gradient(180deg,#0a0b1899 0%,transparent 22%)}
+    .topbar{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:22px clamp(20px,5vw,64px) 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .unicaf-logo{display:block;width:clamp(128px,13vw,170px);height:auto}
+    .topbar-right{display:flex;align-items:center;gap:8px}
+    .topbar-link{padding:10px 12px;font-size:14px;font-weight:650;color:var(--paper);opacity:.92}
+    .topbar-link:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+    .language-toggle{font:inherit;cursor:pointer;color:var(--paper);background:transparent;border:1px solid #f0efef90;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
+    .lead-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(36px,6vh,72px) clamp(20px,5vw,64px) clamp(48px,8vh,88px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;min-height:min(calc(100svh - 70px),800px)}
+    .offered{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+    .offered:before{content:"";height:1px;width:30px;background:currentColor}
+    .lead h1{font-size:clamp(42px,5vw,74px);line-height:.98;letter-spacing:-.055em;font-weight:760;margin:20px 0 22px;text-wrap:balance}
+    .lead h1 em{font-weight:760;color:#c9d3ff}
+    .offer{font-size:clamp(18px,1.7vw,22px);line-height:1.45;margin:0;max-width:540px;font-weight:600}
+    .partner-line{margin:26px 0 0;font-size:14px;line-height:1.5;opacity:.85}
+    .partner-line a{text-decoration:underline;text-underline-offset:3px}
 
-    /* Contact */
-    .contact{padding:clamp(80px,10vw,130px) clamp(22px,7vw,96px);background:var(--ink);color:var(--paper);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,84px);align-items:start;border-radius:20px;margin:0 clamp(8px,1.4vw,18px)}
-    .contact .section-tag{color:#9fb1f0}
-    .contact-copy p{font-size:17px;line-height:1.65;max-width:460px;margin:22px 0 0;color:#f0efefd0}
-    .contact-direct{margin-top:30px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-    .contact-direct .text-link{font-size:15px;font-weight:700;border-bottom:1px solid #f0efef60;padding-bottom:3px}
-    .form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:clamp(22px,3vw,36px);background:var(--paper);color:var(--ink);border-radius:18px}
-    .form fieldset{grid-column:1/-1;border:0;margin:0;padding:0}
-    .form legend{font-size:14px;font-weight:700;margin-bottom:10px;padding:0}
-    .topic{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .topic input{position:absolute;opacity:0;pointer-events:none}
-    .topic label{display:flex;align-items:center;justify-content:center;text-align:center;padding:13px 10px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-    .topic input:checked+label{background:var(--navy);border-color:var(--navy);color:var(--paper)}
-    .topic input:focus-visible+label{outline:2px solid var(--navy);outline-offset:2px}
-    .field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:700}
-    .field input,.field textarea{width:100%;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid #2842a055;padding:13px;border-radius:10px;outline:none}
-    .field textarea{min-height:120px;resize:vertical}
-    .field input:focus,.field textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px #2842a026}
+    /* The form: solid and plain, so it is easy to read and fill in */
+    .apply-card{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(20px,2.6vw,30px);box-shadow:inset 0 1px 0 #fff,0 40px 80px -40px #000}
+    .apply-card h2{font-size:clamp(22px,2vw,26px);letter-spacing:-.03em;line-height:1.15;margin:0 0 16px}
+    .apply-card h2 span{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:4px}
+    .apply-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+    .field input{width:100%;height:48px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid #2842a055;padding:0 13px;border-radius:10px;outline:none}
+    .field input:focus{border-color:var(--navy);box-shadow:0 0 0 3px #2842a026}
+    .field input[aria-invalid=true]{border-color:#b3261e}
     .wide{grid-column:1/-1}
-    .privacy{grid-column:1/-1;font-size:13px;line-height:1.5;color:var(--muted);margin:0}
-    .form .button{grid-column:1/-1;justify-self:start}
-    .form .button[disabled]{opacity:.6;cursor:wait;transform:none}
-    .form-status{grid-column:1/-1;font-size:15px;line-height:1.5;margin:0;padding:14px 16px;border-radius:10px;background:#2842a014;color:var(--navy)}
-    .form-status.error{background:#b3261e14;color:#b3261e}
+    .level{grid-column:1/-1;border:0;margin:0;padding:0;min-width:0}
+    .level legend{font-size:13px;font-weight:700;margin-bottom:6px;padding:0}
+    .level-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .level input{position:absolute;opacity:0;pointer-events:none}
+    .level label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:8px 6px;border:1px solid #2842a055;border-radius:10px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .level input:checked+label{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+    .level input:focus-visible+label{outline:2px solid var(--navy);outline-offset:2px}
+    .apply-form .button{grid-column:1/-1;width:100%;margin-top:4px;font-size:17px}
+    .apply-form .button[disabled]{opacity:.65;cursor:wait;transform:none}
+    .consent{grid-column:1/-1;margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+    .form-status{grid-column:1/-1;margin:0;font-size:14px;line-height:1.5;padding:12px 14px;border-radius:10px;background:#b3261e14;color:#b3261e}
     .honeypot{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    .apply-done{display:flex;gap:14px;align-items:flex-start;padding:8px 0;animation:rise .4s var(--ease-out) both}
+    .apply-done p{margin:0;font-size:20px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+    .tick{flex:none;width:32px;height:32px}
+    .tick circle{fill:var(--navy)}
+    .tick path{fill:none;stroke:var(--paper);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16;animation:draw .4s ease-out .15s forwards}
+    .spinner{width:18px;height:18px;border:2px solid #f0efef55;border-top-color:var(--paper);border-radius:50%;animation:spin .7s linear infinite}
 
-    /* FAQ */
-    .faq{padding:clamp(80px,10vw,130px) clamp(22px,7vw,96px);display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(28px,6vw,84px);align-items:start}
+    /* 2. Three steps */
+    .how{padding:clamp(72px,9vw,120px) clamp(22px,7vw,96px)}
+    .steps{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}
+    .step{position:relative;padding:clamp(24px,3vw,34px);border:1px solid var(--line);border-radius:18px;background:#fff6;counter-increment:step}
+    .step:before{content:counter(step);display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--paper);font-weight:760;font-size:20px;margin-bottom:24px}
+    .step h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.03em;line-height:1.15;margin:0 0 10px}
+    .step p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
+
+    /* 3. Campus gallery: real Unicaf photos only */
+    .campus{padding:0 clamp(14px,3vw,40px) clamp(60px,8vw,100px)}
+    .campus-head{max-width:1180px;margin:0 auto clamp(22px,3vw,34px);padding:0 13px}
+    @media(min-width:1300px){.campus-head{padding:0}}
+    .campus-gallery-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,clamp(190px,22vw,300px));gap:10px;max-width:1400px;margin:0 auto}
+    .campus-gallery-grid figure{position:relative;overflow:hidden;margin:0;background:var(--ink);border-radius:14px}
+    .campus-gallery-grid figure:first-child{grid-row:span 2}
+    .campus-gallery-grid img{width:100%;height:100%;object-fit:cover;display:block}
+    .campus-gallery-grid figcaption{position:absolute;left:12px;bottom:12px;color:var(--paper);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:650}
+
+    /* 4. Why Unicaf */
+    .why{padding:clamp(72px,9vw,120px) clamp(22px,7vw,96px);background:#e6e5ea}
+    .why-grid{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .why-grid li{padding:clamp(22px,3vw,32px);border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+    .why-grid h3{font-size:21px;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px;color:var(--navy)}
+    .why-grid p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+    .why .text-link{margin-top:18px}
+
+    /* 5. FAQ and disclaimer */
+    .faq{padding:clamp(72px,9vw,120px) clamp(22px,7vw,96px) clamp(40px,5vw,60px);display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,6vw,84px);align-items:start;max-width:1372px;margin:0 auto}
     .faq-list{border-top:1px solid var(--line)}
     .faq details{border-bottom:1px solid var(--line)}
-    .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 2px;font-size:clamp(18px,1.8vw,21px);font-weight:700;letter-spacing:-.02em}
+    .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 2px;font-size:clamp(18px,1.8vw,21px);font-weight:700;letter-spacing:-.02em}
     .faq summary::-webkit-details-marker{display:none}
     .faq summary:after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--navy);font-size:20px;transition:transform .25s}
     .faq details[open] summary:after{transform:rotate(45deg)}
-    .faq details p{margin:0 0 24px;max-width:640px;font-size:16px;line-height:1.65;color:var(--muted)}
-    .faq-aside p{font-size:17px;line-height:1.6;color:var(--muted);margin:20px 0 22px}
-
-    /* Footer */
-    .follow{padding:24px clamp(22px,5vw,76px);display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #2d2d2d22;margin-top:clamp(40px,6vw,70px)}
-    .social-links{display:flex;gap:22px;font-size:15px;font-weight:600}.social-links a:hover{color:var(--navy)}
-    footer{background:var(--ink);color:var(--paper);padding:20px clamp(22px,5vw,76px) 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;flex-wrap:wrap}
-    footer .brand img{width:52px;height:36px}
-    footer nav{display:flex;gap:20px;flex-wrap:wrap}
-
-    /* Motion. Only opacity and transform are animated (cheap on any phone). */
-    :root{--ease-out:cubic-bezier(.2,.7,.2,1)}
-    .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s var(--ease-out)}
-    .js .reveal.visible{opacity:1;transform:none}
-
-    /* M1 hero entrance: plays once on load, no script needed */
-    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-    @keyframes fade{from{opacity:0}to{opacity:1}}
-    .hero .eyebrow,.hero h1,.hero p,.hero .actions,.hero .partner{animation:rise .7s var(--ease-out) both}
-    .hero h1{animation-delay:.08s}.hero p{animation-delay:.22s}.hero .actions{animation-delay:.32s}.hero .partner{animation:fade .8s ease .5s both}
-
-    /* M2 steps arrive one after another; a line joins them on desktop */
-    .js .how .step{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s var(--ease-out)}
-    .js .how.visible .step{opacity:1;transform:none}
-    .js .how.visible .step:nth-child(2){transition-delay:.14s}.js .how.visible .step:nth-child(3){transition-delay:.28s}
-    .js .how .step:before{transform:scale(.6);transition:transform .45s cubic-bezier(.3,1.5,.5,1) .15s}
-    .js .how.visible .step:before{transform:none}
-    .js .how.visible .step:nth-child(2):before{transition-delay:.3s}.js .how.visible .step:nth-child(3):before{transition-delay:.45s}
-    @media(min-width:901px){
-      .steps{position:relative}
-      .steps:after{content:"";position:absolute;z-index:1;height:2px;top:calc(clamp(24px,3vw,36px) + 22px);left:calc(clamp(24px,3vw,36px) + 46px);width:calc((100% - 28px)/3*2 + 28px - 46px);background:linear-gradient(90deg,var(--navy),#2842a055);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease-out) .35s;pointer-events:none}
-      .js .how.visible .steps:after{transform:scaleX(1)}
-      .step:before{position:relative;z-index:2}
-    }
-
-    /* M3 buttons answer the finger: quick press, arrow nudge */
-    .button:active,.nav-cta:active,.text-link:active{transform:scale(.97);transition-duration:.08s}
-    .button .arrow{display:inline-block;transition:transform .25s var(--ease-out)}
-    .button:hover .arrow{transform:translateX(4px)}
-    .button:hover .arrow-down{transform:translateY(3px)}
-    .button:hover .arrow-up{transform:translateY(-3px)}
-    .button:hover .arrow-out{transform:translate(3px,-3px)}
-
-    /* M4 FAQ answers slide open (newer browsers); text fades in everywhere */
+    .faq details p{margin:0 0 22px;max-width:640px;font-size:16px;line-height:1.65;color:var(--muted)}
     :root{interpolate-size:allow-keywords}
     .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--ease-out),content-visibility .3s allow-discrete}
     .faq details[open]::details-content{block-size:auto}
-    .faq details[open] p{animation:rise .35s var(--ease-out) both}
+    .disclaimer{max-width:1372px;margin:0 auto;padding:0 clamp(22px,7vw,96px) clamp(60px,8vw,90px)}
+    .disclaimer p{margin:0;padding:16px 18px;border-left:3px solid var(--navy);background:#2842a00d;border-radius:0 12px 12px 0;font-size:14px;line-height:1.6;color:var(--muted)}
 
-    /* M5 sending and sent */
+    /* 6. FSF, second and small */
+    .fsf{background:var(--night);color:var(--paper);border-radius:20px;margin:0 clamp(8px,1.4vw,18px);padding:clamp(56px,7vw,96px) clamp(22px,7vw,96px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+    .fsf .section-tag{color:#9fb1f0}
+    .fsf h2{font-size:clamp(28px,3.4vw,42px)}
+    .fsf p{font-size:16px;line-height:1.65;color:#f0efefd0;margin:18px 0 0;max-width:480px}
+    .fsf-logo{display:block;width:64px;height:auto;margin-bottom:22px}
+    .fsf .text-link{color:var(--paper)}
+    .signing{margin:0}
+    .signing img{display:block;width:100%;height:auto;border-radius:16px}
+    .signing figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:#f0efefb0}
+
+    footer{margin-top:clamp(40px,6vw,70px);background:var(--night);color:var(--paper);padding:22px clamp(22px,5vw,76px) 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:14px;flex-wrap:wrap}
+    footer img{display:block;width:52px;height:36px;object-fit:contain}
+    footer nav{display:flex;gap:20px;flex-wrap:wrap}
+    footer nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+    /* Phones: a button back to the form once it has scrolled away */
+    .float-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-radius:14px;background:linear-gradient(180deg,#3450b5,#2842a0 70%);color:var(--paper);font-size:16px;font-weight:750;box-shadow:inset 0 1px 0 #ffffff66,0 14px 40px #05061280;transform:translateY(140%);transition:transform .3s var(--ease-out)}
+    .float-cta.show{transform:none}
+
+    /* Motion: only opacity and transform */
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .button .spinner{width:16px;height:16px;border:2px solid #f0efef55;border-top-color:var(--paper);border-radius:50%;animation:spin .7s linear infinite}
-    .form-status.success{display:flex;gap:12px;align-items:flex-start;animation:rise .4s var(--ease-out) both}
-    .form-status .tick{flex:none;width:24px;height:24px;margin-top:-1px}
-    .form-status .tick circle{fill:var(--navy)}
-    .form-status .tick path{fill:none;stroke:var(--paper);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16;stroke-dashoffset:16;animation:draw .4s ease-out .15s forwards}
     @keyframes draw{to{stroke-dashoffset:0}}
+    .lead-copy>*{animation:rise .7s var(--ease-out) both}
+    .lead-copy h1{animation-delay:.08s}.lead-copy .offer{animation-delay:.18s}.lead-copy .partner-line{animation-delay:.3s}
+    .apply-card{animation:rise .7s var(--ease-out) .2s both}
+    .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s var(--ease-out)}
+    .js .reveal.visible{opacity:1;transform:none}
+    .lite .lead-copy>*,.lite .apply-card{animation:none}
+    .lite .reveal{opacity:1!important;transform:none!important;transition:none!important}
 
-    /* Lighter mode for data saver / older phones: no entrance or scroll motion */
-    .lite .hero *,.lite .how .step,.lite .how .step:before,.lite .steps:after{animation:none!important;transition:none!important}
-    .lite .reveal,.lite .how .step,.lite .how .step:before{opacity:1!important;transform:none!important}
-    .lite .steps:after{transform:scaleX(1)!important}
+    [lang="am"] .offered,[lang="am"] .section-tag{letter-spacing:.02em;text-transform:none}
+    [lang="am"] h1,[lang="am"] h2,[lang="am"] h3{letter-spacing:0;line-height:1.2}
 
     @media(max-width:900px){
-      .steps{grid-template-columns:1fr}
-      .unicaf-head,.business,.contact,.faq{grid-template-columns:1fr}
-      .business{align-items:start}
+      .lead-inner,.faq,.fsf{grid-template-columns:1fr}
+      .steps,.why-grid{grid-template-columns:1fr}
+      .campus-gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:clamp(220px,46vw,360px) repeat(2,clamp(160px,32vw,260px))}
+      .campus-gallery-grid figure:first-child{grid-row:auto;grid-column:1/-1}
     }
     @media(max-width:760px){
-      .nav{height:62px;top:10px;width:calc(100% - 20px);padding:0 10px 0 16px}
-      .brand img{width:50px;height:34px}
-      .menu-toggle{display:block}
-      .nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:18px;background:var(--paper);color:var(--ink);border:1px solid #2842a030;border-radius:18px;flex-direction:column;align-items:stretch;gap:6px;box-shadow:0 16px 40px #14141430;font-size:16px}
-      .nav-links.open{display:flex;animation:menu-in .2s var(--ease-out) both}
-      @keyframes menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-      .nav-links a{padding:12px 8px}
-      .nav-cta{text-align:center;color:var(--paper);margin-top:6px}
-      .nav-links :focus-visible{outline-color:var(--navy)}
-      .hero-copy{padding:150px 22px 60px}
-      .hero h1{font-size:clamp(46px,13.5vw,76px)}
-      .hero:after{background-position:right -30% center;background-size:120vw}
-      .actions .button{flex:1 1 auto;justify-content:space-between}
-      .form{grid-template-columns:1fr;padding:20px}
-      .contact{margin:0 8px;padding:64px 20px}
-      .follow{flex-direction:column;align-items:flex-start}
+      .topbar{padding:14px 16px 0}
+      .unicaf-logo{width:118px}
+      .topbar-link{display:none}
+      .lead-photo{bottom:auto;height:360px}
+      .lead-photo:after{background:linear-gradient(180deg,#0a0b18a6 0%,#0a0b1873 38%,#0a0b18e6 78%,var(--night) 100%)}
+      .lead-inner{min-height:0;gap:20px;padding:22px 14px 28px}
+      .lead-copy{padding:0 4px}
+      .offered{font-size:11px;gap:10px}
+      .offered:before{width:20px}
+      .lead h1{font-size:clamp(30px,8.6vw,40px);margin:12px 0 10px;line-height:1.02}
+      .offer{font-size:16px}
+      .partner-line{display:none}
+      .apply-card{padding:18px 16px;border-radius:16px}
+      .apply-card h2{font-size:19px;margin-bottom:12px}
+      .apply-card h2 span{font-size:14px}
+      .apply-form{gap:10px}
+      .field input{height:46px}
+      .float-cta{display:flex}
+      .fsf{margin:0 8px}
     }
-    [lang="am"] .eyebrow,[lang="am"] .section-tag{letter-spacing:.02em;text-transform:none}
-    [lang="am"] h1,[lang="am"] h2,[lang="am"] h3{letter-spacing:0;line-height:1.15}
-    /* Slim "Apply now" bar, phones only. The fixed menu and the page start move down to make room. */
-    .apply-bar{display:none}
-    @media(max-width:760px){
-      .apply-bar{position:fixed;inset:0 0 auto 0;z-index:21;height:44px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:var(--paper);font-size:14px;font-weight:650;line-height:1.2;white-space:nowrap}
-      .apply-bar b{padding:6px 12px;border-radius:999px;background:var(--paper);color:var(--navy);font-size:13px;font-weight:750}
-      .apply-bar:focus-visible{outline:2px solid var(--paper);outline-offset:-4px}
-      .nav{top:52px}
-      html{scroll-padding-top:130px}
-      .hero-copy{padding-top:180px}
-    }
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.reveal,.js .reveal,.js .how .step,.js .how .step:before{opacity:1;transform:none}.steps:after{transform:none!important}.form-status .tick path{stroke-dashoffset:0}}
+    @media(max-width:360px){.apply-form{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.js .reveal{opacity:1;transform:none}.tick path{stroke-dashoffset:0}}
   </style>
   <link rel="stylesheet" href="assets/glass.css">
+  <style>
+    /* Glass on things that float only (never on the Unicaf logo, never on the form) */
+    .float-cta{background:linear-gradient(180deg,#3450b5,#2842a0 70%)}
+    @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+      html:not(.lite):not(.calm) .float-cta{-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);background:var(--sheen),#2842a0d9}
+    }
+    .fsf{background:var(--slats),var(--night)}
+    .apply-form .button:not([disabled]):hover{background:linear-gradient(180deg,#2d449f,#1d3180)}
+  </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
-<!--
-  WhatsApp: put FSF's number in data-whatsapp below (international format, digits only, e.g. 2519XXXXXXXX).
-  The WhatsApp buttons stay hidden until a number is set.
--->
-<body data-whatsapp="">
-  <a class="apply-bar" data-apply href="https://link.unicaf.org/fsfw"><span data-en="Up to 82% scholarship" data-am="እስከ 82% ስኮላርሺፕ">Up to 82% scholarship</span><b data-en="Apply now ↗" data-am="አሁን ያመልክቱ ↗">Apply now ↗</b></a>
-  <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="#top" aria-label="FSF home"><img src="assets/fsf-logo-white.svg" alt="FSF Consultancy"></a>
-    <div class="nav-links" id="nav-links">
-      <a href="unicaf.html" data-en="Unicaf courses" data-am="የUnicaf ኮርሶች">Unicaf courses</a>
-      <a href="#how" data-en="How it works" data-am="እንዴት እንደሚሠራ">How it works</a>
-      <a href="#business" data-en="For businesses" data-am="ለንግዶች">For businesses</a>
-      <a href="#faq" data-en="FAQ" data-am="ጥያቄዎች">FAQ</a>
-      <a class="nav-cta" href="#contact" data-en="Talk to FSF" data-am="FSFን ያነጋግሩ">Talk to FSF</a>
-    </div>
-    <div class="nav-right">
-      <button class="language-toggle" type="button" lang="am" aria-label="Switch language to Amharic">አማርኛ</button>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-en="Menu" data-am="ምናሌ">Menu</button>
-    </div>
-  </nav>
-
+<body>
   <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow" data-en="Connecting people with opportunity" data-am="ሰዎችን ከዕድል ጋር እናገናኛለን">Connecting people with opportunity</div>
-        <h1 data-en="Your degree, *with FSF beside you.*" data-am="ዲግሪዎን ያግኙ፤ *FSF ከጎንዎ ነው።*">Your degree, <em>with FSF beside you.</em></h1>
-        <p data-en="We help you choose a Unicaf University course, apply, and ask about scholarships — from your first question to your first class." data-am="የUnicaf ዩኒቨርሲቲ ኮርስ እንዲመርጡ፣ እንዲያመለክቱ እና ስለ ስኮላርሺፕ እንዲጠይቁ እንረዳዎታለን — ከመጀመሪያ ጥያቄዎ እስከ መጀመሪያ ክፍልዎ።">We help you choose a Unicaf University course, apply, and ask about scholarships — from your first question to your first class.</p>
-        <div class="actions">
-          <a class="button button-light" href="unicaf.html"><span data-en="Explore 41 courses" data-am="41 ኮርሶችን ያስሱ">Explore 41 courses</span><span class="arrow" aria-hidden="true">→</span></a>
-          <a class="button button-ghost" href="#contact"><span data-en="Talk to FSF" data-am="FSFን ያነጋግሩ">Talk to FSF</span><span class="arrow arrow-down" aria-hidden="true">↓</span></a>
+    <section class="lead" aria-labelledby="lead-title">
+      <picture class="lead-photo">
+        <source media="(max-width:760px)" srcset="assets/unicaf-campus-aerial-720.webp" type="image/webp">
+        <source media="(max-width:760px)" srcset="assets/unicaf-campus-aerial-720.jpg">
+        <source srcset="assets/unicaf-campus-aerial-1600.webp" type="image/webp">
+        <img src="assets/unicaf-campus-aerial-1600.jpg" width="1600" height="900" alt="Aerial view of the Unicaf University campus in Zambia" fetchpriority="high" decoding="async">
+      </picture>
+
+      <header class="topbar">
+        <img class="unicaf-logo" src="assets/unicaf-university-logo-white.png" width="235" height="78" alt="Unicaf University, Zambia">
+        <div class="topbar-right">
+          <a class="topbar-link" href="unicaf.html" data-en="All courses" data-am="ሁሉም ኮርሶች">All courses</a>
+          <button class="language-toggle" type="button" lang="am" aria-label="Switch language to Amharic">አማርኛ</button>
         </div>
-        <div class="partner"><img src="assets/unicaf-university-logo.png" alt="Unicaf University"><span data-en="Official partner of Unicaf University, Zambia" data-am="የUnicaf ዩኒቨርሲቲ ዛምቢያ ይፋዊ አጋር">Official partner of Unicaf University, Zambia</span></div>
+      </header>
+
+      <div class="lead-inner">
+        <div class="lead-copy">
+          <p class="offered" data-en="Offered by Unicaf University, Zambia" data-am="በUnicaf ዩኒቨርሲቲ፣ ዛምቢያ የሚሰጥ">Offered by Unicaf University, Zambia</p>
+          <h1 id="lead-title" data-en="Study at Unicaf University. *We can apply for you.*" data-am="በUnicaf ዩኒቨርሲቲ ይማሩ። *እኛ እናመልክትልዎታለን።*">Study at Unicaf University. <em>We can apply for you.</em></h1>
+          <p class="offer" data-en="Up to 82% Unicaf scholarship on tuition. Bachelor's · Master's." data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ። ባችለር · ማስተርስ።">Up to 82% Unicaf scholarship on tuition. Bachelor's · Master's.</p>
+          <p class="partner-line" data-en="Run by FSF Consultancy, official partner of Unicaf University, Zambia." data-am="በFSF Consultancy የሚመራ፤ የUnicaf ዩኒቨርሲቲ ዛምቢያ ይፋዊ አጋር።">Run by FSF Consultancy, official partner of Unicaf University, Zambia.</p>
+        </div>
+
+        <div class="apply-card" id="apply">
+          <span id="contact"></span>
+          <h2 data-en="Leave your details. *We'll call you within 24 hours.*" data-am="ዝርዝሮችዎን ይተዉልን። *በ24 ሰዓት ውስጥ እንደውልልዎታለን።*">Leave your details. <em>We'll call you within 24 hours.</em></h2>
+          <form class="apply-form" id="apply-form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbxrtbl-E2Rv7o9htQPBmwVX5n3tqvkfEoLr5PPU3yhsClYQeSZq_7_OOcGBT4_51nipuw/exec">
+            <label class="field"><span data-en="Your name" data-am="ስምዎ">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+            <label class="field"><span data-en="Phone" data-am="ስልክ ቁጥር">Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="09… / +251…"></label>
+            <label class="field wide"><span data-en="Email" data-am="ኢሜይል">Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160"></label>
+            <fieldset class="level">
+              <legend data-en="What do you want to study?" data-am="ምን ደረጃ መማር ይፈልጋሉ?">What do you want to study?</legend>
+              <div class="level-options">
+                <input type="radio" name="level" id="level-bachelor" value="Bachelor's" required><label for="level-bachelor" data-en="Bachelor's" data-am="ባችለር">Bachelor's</label>
+                <input type="radio" name="level" id="level-master" value="Master's"><label for="level-master" data-en="Master's" data-am="ማስተርስ">Master's</label>
+                <input type="radio" name="level" id="level-doctorate" value="Doctorate"><label for="level-doctorate" data-en="Doctorate" data-am="ዶክትሬት">Doctorate</label>
+              </div>
+            </fieldset>
+            <label class="honeypot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+            <button class="button" type="submit"><span data-en="We can apply for you" data-am="እኛ እናመልክትልዎታለን">We can apply for you</span><span class="arrow" aria-hidden="true">→</span></button>
+            <p class="consent" data-en="By sending, you let FSF submit your application to Unicaf for you." data-am="በመላክዎ FSF ማመልከቻዎን ለUnicaf እንዲያስገባልዎ ይፈቅዳሉ።">By sending, you let FSF submit your application to Unicaf for you.</p>
+            <p class="form-status" id="form-status" role="alert" hidden></p>
+          </form>
+          <div class="apply-done" id="apply-done" role="status" tabindex="-1" hidden>
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+            <p data-en="Thanks. FSF will call you within 24 hours." data-am="እናመሰግናለን። FSF በ24 ሰዓት ውስጥ ይደውልልዎታል።">Thanks. FSF will call you within 24 hours.</p>
+          </div>
+        </div>
       </div>
     </section>
-
-    <div class="ticker" role="region" aria-label="Scholarship information">
-      <div class="ticker-track">
-        <a href="unicaf.html#scholarships" data-en="Up to 82% scholarship through FSF&#x27;s partnership with Unicaf University. Find out more." data-am="በFSF እና በUnicaf ዩኒቨርሲቲ አጋርነት እስከ 82% ስኮላርሺፕ። ተጨማሪ ይወቁ።">Up to 82% scholarship through FSF's partnership with Unicaf University. Find out more.</a>
-        <a href="unicaf.html#scholarships" aria-hidden="true" tabindex="-1" data-en="Up to 82% scholarship through FSF&#x27;s partnership with Unicaf University. Find out more." data-am="በFSF እና በUnicaf ዩኒቨርሲቲ አጋርነት እስከ 82% ስኮላርሺፕ። ተጨማሪ ይወቁ።">Up to 82% scholarship through FSF's partnership with Unicaf University. Find out more.</a>
-      </div>
-    </div>
 
     <section class="how reveal" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="how-head">
-          <div>
-            <div class="section-tag" data-en="How FSF helps" data-am="FSF እንዴት ይረዳል">How FSF helps</div>
-            <h2 id="how-title" data-en="One step *at a time.*" data-am="አንድ እርምጃ *በአንድ ጊዜ።*">One step <em>at a time.</em></h2>
-          </div>
-          <p data-en="You don't have to figure it out alone. Here's what working with FSF looks like." data-am="ብቻዎን ማወቅ አይጠበቅብዎትም። ከFSF ጋር መሥራት ይህን ይመስላል።">You don't have to figure it out alone. Here's what working with FSF looks like.</p>
-        </div>
+        <div class="section-tag" data-en="How it works" data-am="እንዴት እንደሚሠራ">How it works</div>
+        <h2 id="how-title" data-en="Three steps. *We do the form.*" data-am="ሦስት እርምጃዎች። *ቅጹን እኛ እንሞላለን።*">Three steps. <em>We do the form.</em></h2>
         <ol class="steps">
           <li class="step">
-            <h3 data-en="Ask your questions" data-am="ጥያቄዎችዎን ይጠይቁ">Ask your questions</h3>
-            <p data-en="Tell us what you want to study and where you are now. Ask in Amharic or English." data-am="ምን መማር እንደሚፈልጉ እና አሁን ያሉበትን ሁኔታ ይንገሩን። በአማርኛ ወይም በእንግሊዝኛ ይጠይቁ።">Tell us what you want to study and where you are now. Ask in Amharic or English.</p>
+            <h3 data-en="Leave your details" data-am="ዝርዝሮችዎን ይተዉ">Leave your details</h3>
+            <p data-en="Your name, phone, email and what you want to study. It takes 30 seconds." data-am="ስምዎ፣ ስልክዎ፣ ኢሜይልዎ እና መማር የሚፈልጉት። 30 ሰከንድ ብቻ ይወስዳል።">Your name, phone, email and what you want to study. It takes 30 seconds.</p>
           </li>
           <li class="step">
-            <h3 data-en="Explore your options" data-am="አማራጮችዎን ያስሱ">Explore your options</h3>
-            <p data-en="We help you compare courses, study modes and entry requirements, and check whether you could qualify for a scholarship." data-am="ኮርሶችን፣ የትምህርት መንገዶችን እና የመግቢያ መስፈርቶችን እንዲያወዳድሩ፣ እንዲሁም ለስኮላርሺፕ ብቁ መሆንዎን እንዲያጣሩ እንረዳዎታለን።">We help you compare courses, study modes and entry requirements, and check whether you could qualify for a scholarship.</p>
+            <h3 data-en="FSF applies for you" data-am="FSF ያመለክትልዎታል">FSF applies for you</h3>
+            <p data-en="We call you, check your details, then submit your application to Unicaf University for you." data-am="እንደውልልዎታለን፣ ዝርዝሮችዎን እናረጋግጣለን፣ ከዚያም ማመልከቻዎን ለUnicaf ዩኒቨርሲቲ እናስገባልዎታለን።">We call you, check your details, then submit your application to Unicaf University for you.</p>
           </li>
           <li class="step">
-            <h3 data-en="Choose your next step" data-am="ቀጣዩን እርምጃዎን ይምረጡ">Choose your next step</h3>
-            <p data-en="When you're ready, we guide you through the application and stay in touch until you enrol." data-am="ዝግጁ ሲሆኑ በማመልከቻው ሂደት እንመራዎታለን፤ እስኪመዘገቡም ድረስ አብረንዎ እንቆያለን።">When you're ready, we guide you through the application and stay in touch until you enrol.</p>
+            <h3 data-en="Unicaf calls you about your scholarship" data-am="Unicaf ስለ ስኮላርሺፕዎ ይደውልልዎታል">Unicaf calls you about your scholarship</h3>
+            <p data-en="A Unicaf representative contacts you about your scholarship, the documents to send and your start date." data-am="የUnicaf ተወካይ ስለ ስኮላርሺፕዎ፣ ስለሚልኳቸው ሰነዶች እና ስለ መጀመሪያ ቀንዎ ያነጋግርዎታል።">A Unicaf representative contacts you about your scholarship, the documents to send and your start date.</p>
           </li>
         </ol>
-        <div class="how-cta"><a class="button" href="#contact"><span data-en="Start with step 1: ask us" data-am="በእርምጃ 1 ይጀምሩ፤ ይጠይቁን">Start with step 1: ask us</span><span class="arrow arrow-down" aria-hidden="true">↓</span></a></div>
       </div>
     </section>
 
-    <section class="unicaf reveal" id="unicaf" aria-labelledby="unicaf-title">
+    <section class="campus reveal" id="campus" aria-labelledby="campus-title">
+      <div class="campus-head">
+        <div class="section-tag" data-en="The campus" data-am="ካምፓሱ">The campus</div>
+        <h2 id="campus-title" data-en="Unicaf University, *Zambia.*" data-am="Unicaf ዩኒቨርሲቲ፣ *ዛምቢያ።*">Unicaf University, <em>Zambia.</em></h2>
+      </div>
+      <div class="campus-gallery-grid">
+        <figure><picture><source srcset="assets/unicaf-campus-students-720.webp" type="image/webp"><img src="assets/unicaf-campus-students-720.jpg" width="720" height="1079" loading="lazy" decoding="async" alt="Two students at the glass entrance of Unicaf University" style="object-position:center 6%"></picture><figcaption data-en="Welcome to Unicaf" data-am="እንኳን ወደ Unicaf በደህና መጡ">Welcome to Unicaf</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-campus-aerial-720.webp" type="image/webp"><img src="assets/unicaf-campus-aerial-720.jpg" width="720" height="405" loading="lazy" decoding="async" alt="Aerial view of Unicaf University campus"></picture><figcaption data-en="A place to grow" data-am="የእድገት ቦታ">A place to grow</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-student-community-720.webp" type="image/webp"><img src="assets/unicaf-student-community-720.jpg" width="720" height="1079" loading="lazy" decoding="async" alt="Two Unicaf students on campus" style="object-position:center 25%"></picture><figcaption data-en="Your people" data-am="የእርስዎ ማኅበረሰብ">Your people</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-lab-science-720.webp" type="image/webp"><img src="assets/unicaf-lab-science-720.jpg" width="720" height="1064" loading="lazy" decoding="async" alt="Unicaf student working in a science laboratory"></picture><figcaption data-en="Hands-on learning" data-am="በተግባር መማር">Hands-on learning</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-lab-research-720.webp" type="image/webp"><img src="assets/unicaf-lab-research-720.jpg" width="720" height="999" loading="lazy" decoding="async" alt="Unicaf student using a microscope in a laboratory"></picture><figcaption data-en="Explore your field" data-am="ዘርፍዎን ያስሱ">Explore your field</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="why reveal" id="why" aria-labelledby="why-title">
       <div class="wrap">
-        <div class="unicaf-head">
-          <div class="unicaf-side">
-          <div class="unicaf-mark"><img src="assets/unicaf-university-logo.png" alt="Unicaf University" loading="lazy"></div>
-        <figure class="signing">
-          <picture><source srcset="assets/fsf-unicaf-signing.webp" type="image/webp"><img src="assets/fsf-unicaf-signing.jpg" width="1440" height="666" loading="lazy" decoding="async" alt="Four people from FSF Consultancy and Unicaf smiling at the partnership signing, one holding the signed paper."></picture>
-          <figcaption data-en="FSF and Unicaf University sign their partnership" data-am="FSF እና Unicaf ዩኒቨርሲቲ የአጋርነት ስምምነት ሲፈራረሙ">FSF and Unicaf University sign their partnership</figcaption>
-        </figure>
-          </div>
-          <div class="unicaf-copy">
-            <div class="section-tag brand-case" data-en="Unicaf University · Zambia" data-am="Unicaf ዩኒቨርሲቲ · ዛምቢያ">Unicaf University · Zambia</div>
-            <h2 id="unicaf-title" data-en="A flexible way to *move your future forward.*" data-am="ወደፊት ለመራመድ *ተለዋዋጭ መንገድ።*">A flexible way to <em>move your future forward.</em></h2>
-            <p data-en="Unicaf University in Zambia offers bachelor's, master's and doctoral programmes. Most are studied fully online, so you can learn from home, with student support based in Lusaka." data-am="Unicaf ዩኒቨርሲቲ በዛምቢያ የባችለር፣ የማስተርስ እና የዶክትሬት ፕሮግራሞችን ያቀርባል። አብዛኞቹ ሙሉ በሙሉ በኦንላይን ስለሚሰጡ ከቤትዎ ሆነው መማር ይችላሉ፤ የተማሪ ድጋፍ በሉሳካ ይገኛል።">Unicaf University in Zambia offers bachelor's, master's and doctoral programmes. Most are studied fully online, so you can learn from home, with student support based in Lusaka.</p>
-            <ul class="facts">
-              <li data-en="*41* programmes" data-am="*41* ፕሮግራሞች"><em>41</em> programmes</li>
-              <li data-en="Bachelor's · Master's · Doctoral" data-am="ባችለር · ማስተርስ · ዶክትሬት">Bachelor's · Master's · Doctoral</li>
-              <li data-en="Online or on campus" data-am="በኦንላይን ወይም በካምፓስ">Online or on campus</li>
-            </ul>
-            <p class="scholarship-note" data-en="Through FSF&#x27;s partnership with Unicaf University, every applicant is considered for a scholarship: up to 82% of tuition for a bachelor&#x27;s or master&#x27;s, and up to 75% for a PhD. FSF can help you check your options and apply." data-am="በFSF እና በUnicaf ዩኒቨርሲቲ አጋርነት የሚያመለክት ሁሉ ለስኮላርሺፕ ይታሰባል፦ ለባችለር ወይም ለማስተርስ እስከ 82%፣ ለPhD ደግሞ እስከ 75% የትምህርት ክፍያ። FSF አማራጮችዎን እንዲያጣሩ እና እንዲያመለክቱ ሊረዳዎ ይችላል።">Through FSF's partnership with Unicaf University, every applicant is considered for a scholarship: up to 82% of tuition for a bachelor's or master's, and up to 75% for a PhD. FSF can help you check your options and apply.</p>
-            <div class="actions">
-              <a class="button" href="unicaf.html"><span data-en="Browse all courses" data-am="ሁሉንም ኮርሶች ይመልከቱ">Browse all courses</span><span class="arrow" aria-hidden="true">→</span></a>
-              <a class="text-link" href="#contact" data-topic="student"><span data-en="Ask about scholarships" data-am="ስለ ስኮላርሺፕ ይጠይቁ">Ask about scholarships</span></a>
-            </div>
-          </div>
-        </div>
+        <div class="section-tag" data-en="Why Unicaf" data-am="ለምን Unicaf">Why Unicaf</div>
+        <h2 id="why-title" data-en="A real university. *Study from home.*" data-am="እውነተኛ ዩኒቨርሲቲ። *ከቤትዎ ይማሩ።*">A real university. <em>Study from home.</em></h2>
+        <ul class="why-grid">
+          <li>
+            <h3 data-en="Accredited" data-am="እውቅና ያለው">Accredited</h3>
+            <p data-en="Unicaf University in Zambia is accredited by Zambia's Higher Education Authority (HEA) and the British Accreditation Council (BAC)." data-am="Unicaf ዩኒቨርሲቲ በዛምቢያ፣ በዛምቢያ ከፍተኛ ትምህርት ባለሥልጣን (HEA) እና በብሪቲሽ አክሬዲቴሽን ካውንስል (BAC) እውቅና አግኝቷል።">Unicaf University in Zambia is accredited by Zambia's Higher Education Authority (HEA) and the British Accreditation Council (BAC).</p>
+          </li>
+          <li>
+            <h3 data-en="Study online from Ethiopia" data-am="ከኢትዮጵያ በኦንላይን ይማሩ">Study online from Ethiopia</h3>
+            <p data-en="Most programmes are studied fully online, so you can learn from home. A few, such as Nursing and Medicine, are on campus in Lusaka." data-am="አብዛኞቹ ፕሮግራሞች ሙሉ በሙሉ በኦንላይን ስለሚሰጡ ከቤትዎ ሆነው መማር ይችላሉ። እንደ ነርሲንግ እና ሕክምና ያሉ ጥቂቶቹ በሉሳካ ካምፓስ ይሰጣሉ።">Most programmes are studied fully online, so you can learn from home. A few, such as Nursing and Medicine, are on campus in Lusaka.</p>
+          </li>
+          <li>
+            <h3 data-en="A new start every month" data-am="በየወሩ አዲስ ጅማሮ">A new start every month</h3>
+            <p data-en="Rolling admissions, with a new start date every month. No waiting for one intake a year." data-am="ቅበላው ቀጣይ ነው፤ በየወሩ አዲስ የመጀመሪያ ቀን አለ። በዓመት አንድ ቅበላ መጠበቅ አያስፈልግዎትም።">Rolling admissions, with a new start date every month. No waiting for one intake a year.</p>
+          </li>
+        </ul>
+        <a class="text-link" href="unicaf.html" data-en="See all 41 courses →" data-am="41ዱንም ኮርሶች ይመልከቱ →">See all 41 courses →</a>
       </div>
-    </section>
-
-    <section class="business reveal" id="business" aria-labelledby="business-title">
-      <div>
-        <div class="section-tag" data-en="For businesses" data-am="ለንግዶች">For businesses</div>
-        <h2 id="business-title" data-en="Better connections. *Clear next steps.*" data-am="የተሻሉ ግንኙነቶች። *ግልጽ ቀጣይ እርምጃዎች።*">Better connections. <em>Clear next steps.</em></h2>
-        <p data-en="FSF also helps businesses find the right people and build useful connections. We bring organisations together, opening the door to conversations, collaboration and new opportunities." data-am="FSF ንግዶች ትክክለኛ ሰዎችን እንዲያገኙ እና ጠቃሚ ግንኙነቶችን እንዲፈጥሩ ይረዳል። ድርጅቶችን በማገናኘት ለውይይት፣ ለትብብር እና ለአዳዲስ ዕድሎች መንገድ እንከፍታለን።">FSF also helps businesses find the right people and build useful connections. We bring organisations together, opening the door to conversations, collaboration and new opportunities.</p>
-        <div class="chips"><span data-en="Find the right connections" data-am="ትክክለኛ ግንኙነቶችን ያግኙ">Find the right connections</span><span data-en="Start useful conversations" data-am="ጠቃሚ ውይይቶችን ይጀምሩ">Start useful conversations</span><span data-en="Explore new markets" data-am="አዳዲስ ገበያዎችን ያስሱ">Explore new markets</span></div>
-      </div>
-      <a class="button" href="#contact" data-topic="business"><span data-en="Talk to FSF about your business" data-am="ስለ ንግድዎ FSFን ያነጋግሩ">Talk to FSF about your business</span><span class="arrow arrow-down" aria-hidden="true">↓</span></a>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-copy">
-        <div class="section-tag" data-en="Talk to FSF" data-am="FSFን ያነጋግሩ">Talk to FSF</div>
-        <h2 id="contact-title" data-en="Ask us anything. *We'll help you work it out.*" data-am="ማንኛውንም ይጠይቁን። *መፍትሔውን አብረን እናገኛለን።*">Ask us anything. <em>We'll help you work it out.</em></h2>
-        <p data-en="Send a message and the FSF team will get back to you. Whether you're choosing a course or growing a business, the first conversation is where it starts." data-am="መልዕክት ይላኩ፤ የFSF ቡድን ያነጋግርዎታል። ኮርስ እየመረጡም ይሁን ንግድዎን እያሳደጉ፣ ሁሉም የሚጀምረው በመጀመሪያው ውይይት ነው።">Send a message and the FSF team will get back to you. Whether you're choosing a course or growing a business, the first conversation is where it starts.</p>
-        <div class="contact-direct">
-          <a class="button button-whatsapp" data-whatsapp-link href="#" target="_blank" rel="noopener" hidden><span data-en="Chat on WhatsApp" data-am="በWhatsApp ያውሩ">Chat on WhatsApp</span><span class="arrow arrow-out" aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://www.instagram.com/fsfconsult/" target="_blank" rel="noopener" data-en="Or message us on Instagram @fsfconsult ↗" data-am="ወይም በInstagram @fsfconsult መልዕክት ይላኩልን ↗">Or message us on Instagram @fsfconsult ↗</a>
-        </div>
-      </div>
-
-      <form class="form" id="lead-form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbxrtbl-E2Rv7o9htQPBmwVX5n3tqvkfEoLr5PPU3yhsClYQeSZq_7_OOcGBT4_51nipuw/exec">
-        <fieldset>
-          <legend data-en="I'm asking about" data-am="የምጠይቀው ስለ">I'm asking about</legend>
-          <div class="topic">
-            <input type="radio" name="topic" id="topic-student" value="student" checked><label for="topic-student" data-en="Studying" data-am="ትምህርት">Studying</label>
-            <input type="radio" name="topic" id="topic-business" value="business"><label for="topic-business" data-en="My business" data-am="ንግዴ">My business</label>
-          </div>
-        </fieldset>
-        <label class="field"><span data-en="Your name" data-am="ስምዎ">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
-        <label class="field"><span data-en="Phone or email" data-am="ስልክ ወይም ኢሜይል">Phone or email</span><input name="contact" autocomplete="tel" required maxlength="180"></label>
-        <label class="field wide"><span id="message-label" data-en="What would you like to study, or what's your question?" data-am="ምን መማር ይፈልጋሉ? ወይም ጥያቄዎ ምንድን ነው?">What would you like to study, or what's your question?</span><textarea name="message" required maxlength="2000"></textarea></label>
-        <label class="honeypot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-        <p class="privacy" data-en="An FSF officer will get in touch with you within 24 hours. Your message is saved to FSF's private enquiry sheet so our team can follow up. We don't share it." data-am="የFSF ባለሙያ በ24 ሰዓት ውስጥ ያገኝዎታል። መልዕክትዎ ቡድናችን እንዲከታተል በFSF የግል የጥያቄ ሰንጠረዥ ውስጥ ይቀመጣል። ለማንም አናጋራውም።">An FSF officer will get in touch with you within 24 hours. Your message is saved to FSF's private enquiry sheet so our team can follow up. We don't share it.</p>
-        <button class="button" type="submit"><span data-en="Send message" data-am="መልዕክት ይላኩ">Send message</span><span class="arrow" aria-hidden="true">→</span></button>
-        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-      </form>
     </section>
 
     <section class="faq reveal" id="faq" aria-labelledby="faq-title">
-      <div class="faq-aside">
+      <div>
         <div class="section-tag" data-en="Questions" data-am="ጥያቄዎች">Questions</div>
         <h2 id="faq-title" data-en="Good to *know.*" data-am="ማወቅ *ጠቃሚ ነው።*">Good to <em>know.</em></h2>
-        <p data-en="Can't find your answer? Ask us directly." data-am="መልስዎን አላገኙም? በቀጥታ ይጠይቁን።">Can't find your answer? Ask us directly.</p>
-        <a class="button button-ghost" href="#contact"><span data-en="Ask a question" data-am="ጥያቄ ይጠይቁ">Ask a question</span><span class="arrow arrow-up" aria-hidden="true">↑</span></a>
       </div>
       <div class="faq-list">
         <details>
-          <summary data-en="Can I study fully online from Ethiopia?" data-am="ከኢትዮጵያ ሆኜ ሙሉ በሙሉ በኦንላይን መማር እችላለሁ?">Can I study fully online from Ethiopia?</summary>
-          <p data-en="Yes, for most courses. 39 of the 41 programmes are taught online. Nursing and Medicine are taught on campus in Lusaka, Zambia." data-am="አዎ፣ ለአብዛኞቹ ኮርሶች። ከ41 ፕሮግራሞች ውስጥ 39ኙ በኦንላይን ይሰጣሉ። ነርሲንግ እና ሕክምና በሉሳካ፣ ዛምቢያ በካምፓስ ይሰጣሉ።">Yes, for most courses. 39 of the 41 programmes are taught online. Nursing and Medicine are taught on campus in Lusaka, Zambia.</p>
-        </details>
-        <details>
-          <summary data-en="What language are the courses taught in?" data-am="ትምህርቱ በምን ቋንቋ ይሰጣል?">What language are the courses taught in?</summary>
-          <p data-en="Courses are taught in English. After you apply, Unicaf gives you an English proficiency test before you enrol, and an IELTS result helps a lot. You can talk to FSF in Amharic or English." data-am="ትምህርቱ በእንግሊዝኛ ይሰጣል። ካመለከቱ በኋላ ከመመዝገብዎ በፊት Unicaf የእንግሊዝኛ ብቃት ፈተና ይሰጥዎታል፤ የIELTS ውጤትም በጣም ይረዳል። FSFን በአማርኛ ወይም በእንግሊዝኛ ማነጋገር ይችላሉ።">Courses are taught in English. After you apply, Unicaf gives you an English proficiency test before you enrol, and an IELTS result helps a lot. You can talk to FSF in Amharic or English.</p>
-        </details>
-        <details>
-          <summary data-en="How much does it cost?" data-am="ምን ያህል ያስከፍላል?">How much does it cost?</summary>
-          <p data-en="When you send your documents there&#x27;s a small application fee: $15 for a bachelor&#x27;s, $20 for a master&#x27;s and $50 for a PhD. Tuition depends on the programme and your scholarship, and a Unicaf representative gives you the exact fees." data-am="ሰነዶችዎን ሲልኩ አነስተኛ የማመልከቻ ክፍያ አለ፦ ለባችለር $15፣ ለማስተርስ $20፣ ለPhD $50። የትምህርት ክፍያው በፕሮግራሙ እና በስኮላርሺፕዎ ይወሰናል፤ ትክክለኛውን ክፍያ የUnicaf ተወካይ ይነግርዎታል።">When you send your documents there's a small application fee: $15 for a bachelor's, $20 for a master's and $50 for a PhD. Tuition depends on the programme and your scholarship, and a Unicaf representative gives you the exact fees.</p>
+          <summary data-en="What happens after I send my details?" data-am="ዝርዝሮቼን ከላክሁ በኋላ ምን ይከሰታል?">What happens after I send my details?</summary>
+          <p data-en="FSF calls you within 24 hours and submits your application to Unicaf for you. A Unicaf representative then contacts you, explains the scholarship and tells you which documents to send. You send them with the application fee, take Unicaf's English test, and then get your admission and scholarship decision." data-am="FSF በ24 ሰዓት ውስጥ ይደውልልዎታል፤ ማመልከቻዎንም ለUnicaf ያስገባልዎታል። ከዚያም የUnicaf ተወካይ ያነጋግርዎታል፤ ስኮላርሺፑን ያስረዳዎታል፤ የትኞቹን ሰነዶች መላክ እንዳለብዎም ይነግርዎታል። ሰነዶቹን ከማመልከቻ ክፍያው ጋር ይልካሉ፣ የUnicafን የእንግሊዝኛ ፈተና ይወስዳሉ፣ ከዚያም የቅበላ እና የስኮላርሺፕ ውሳኔዎን ያገኛሉ።">FSF calls you within 24 hours and submits your application to Unicaf for you. A Unicaf representative then contacts you, explains the scholarship and tells you which documents to send. You send them with the application fee, take Unicaf's English test, and then get your admission and scholarship decision.</p>
         </details>
         <details>
           <summary data-en="Can I get a scholarship?" data-am="ስኮላርሺፕ ማግኘት እችላለሁ?">Can I get a scholarship?</summary>
-          <p data-en="Yes. Everyone who applies is considered. Scholarships are up to 82% for a bachelor&#x27;s or master&#x27;s and up to 75% for a PhD. For a bachelor&#x27;s you need 5 or more credits. For a master&#x27;s you send your high school certificate and transcript and your bachelor&#x27;s certificate. For a PhD you also send your master&#x27;s certificate." data-am="አዎ። የሚያመለክት ሁሉ ይታሰባል። ስኮላርሺፑ ለባችለር ወይም ለማስተርስ እስከ 82%፣ ለPhD እስከ 75% ነው። ለባችለር 5 ወይም ከዚያ በላይ ክሬዲቶች ያስፈልጋሉ። ለማስተርስ የሁለተኛ ደረጃ ሰርተፍኬትዎን፣ ትራንስክሪፕትዎን እና የባችለር ሰርተፍኬትዎን ይልካሉ። ለPhD የማስተርስ ሰርተፍኬትዎንም ይልካሉ።">Yes. Everyone who applies is considered. Scholarships are up to 82% for a bachelor's or master's and up to 75% for a PhD. For a bachelor's you need 5 or more credits. For a master's you send your high school certificate and transcript and your bachelor's certificate. For a PhD you also send your master's certificate.</p>
+          <p data-en="Everyone who applies is considered. Up to 82% of tuition fees for bachelor's and master's degrees, and up to 75% for doctorates. The amount depends on the programme, your country of residence and eligibility." data-am="የሚያመለክት ሁሉ ይታሰባል። ለባችለር እና ለማስተርስ ዲግሪዎች እስከ 82%፣ ለዶክትሬት ደግሞ እስከ 75% የትምህርት ክፍያ። መጠኑ በፕሮግራሙ፣ በሚኖሩበት ሀገር እና በብቁነትዎ ይወሰናል።">Everyone who applies is considered. Up to 82% of tuition fees for bachelor's and master's degrees, and up to 75% for doctorates. The amount depends on the programme, your country of residence and eligibility.</p>
         </details>
         <details>
-          <summary data-en="When can I start?" data-am="መቼ መጀመር እችላለሁ?">When can I start?</summary>
-          <p data-en="Soon. Unicaf University has a new start date every month, so you don't have to wait for one intake a year. Tell us when you'd like to begin and we'll help you get ready in time." data-am="በቅርቡ። Unicaf ዩኒቨርሲቲ በየወሩ አዲስ የመጀመሪያ ቀን አለው፤ ስለዚህ በዓመት አንድ ቅበላ መጠበቅ አያስፈልግዎትም። መቼ መጀመር እንደሚፈልጉ ይንገሩን፤ በጊዜው እንዲዘጋጁ እንረዳዎታለን።">Soon. Unicaf University has a new start date every month, so you don't have to wait for one intake a year. Tell us when you'd like to begin and we'll help you get ready in time.</p>
+          <summary data-en="How much does it cost?" data-am="ምን ያህል ያስከፍላል?">How much does it cost?</summary>
+          <p data-en="When you send your documents there's a small application fee: $15 for a bachelor's, $20 for a master's and $50 for a PhD. The scholarship covers tuition only; other fees apply and payment plans are available. A Unicaf representative gives you the exact fees." data-am="ሰነዶችዎን ሲልኩ አነስተኛ የማመልከቻ ክፍያ አለ፦ ለባችለር $15፣ ለማስተርስ $20፣ ለPhD $50። ስኮላርሺፑ የትምህርት ክፍያን ብቻ ይሸፍናል፤ ሌሎች ክፍያዎች አሉ፤ የክፍያ ዕቅዶችም ይገኛሉ። ትክክለኛውን ክፍያ የUnicaf ተወካይ ይነግርዎታል።">When you send your documents there's a small application fee: $15 for a bachelor's, $20 for a master's and $50 for a PhD. The scholarship covers tuition only; other fees apply and payment plans are available. A Unicaf representative gives you the exact fees.</p>
         </details>
         <details>
-          <summary data-en="What do I need to apply?" data-am="ለማመልከት ምን ያስፈልገኛል?">What do I need to apply?</summary>
-          <p data-en="For a bachelor&#x27;s: a Grade 12 certificate, O-levels or A-levels, with 5 or more credits including English, or the equivalent from your country. For a master&#x27;s: an accredited bachelor&#x27;s degree with a Credit or better. Doctoral study needs a master&#x27;s degree, a research proposal and two recommendation letters. Each course page lists its exact requirements, and FSF can check your certificates." data-am="ለባችለር፦ እንግሊዝኛን ጨምሮ 5 ወይም ከዚያ በላይ ክሬዲቶች ያሉት የ12ኛ ክፍል ሰርተፍኬት፣ O-level ወይም A-level፣ ወይም ከሀገርዎ ተመጣጣኝ ማስረጃ። ለማስተርስ፦ በክሬዲት ወይም ከዚያ በላይ እውቅና ያለው የባችለር ዲግሪ። ለዶክትሬት የማስተርስ ዲግሪ፣ የምርምር ሐሳብ እና ሁለት የድጋፍ ደብዳቤዎች ያስፈልጋሉ። እያንዳንዱ ኮርስ ትክክለኛ መስፈርቶቹን ያሳያል፤ FSF ሰርተፍኬቶችዎን ሊያጣራልዎ ይችላል።">For a bachelor's: a Grade 12 certificate, O-levels or A-levels, with 5 or more credits including English, or the equivalent from your country. For a master's: an accredited bachelor's degree with a Credit or better. Doctoral study needs a master's degree, a research proposal and two recommendation letters. Each course page lists its exact requirements, and FSF can check your certificates.</p>
-        </details>
-        <details>
-          <summary data-en="What happens after I apply?" data-am="ካመለከትኩ በኋላ ምን ይከሰታል?">What happens after I apply?</summary>
-          <p data-en="Within 24 hours, a Unicaf representative contacts you. They explain how the university and the scholarship work and tell you which documents to send. You send them with the application fee, take Unicaf&#x27;s English proficiency test, and then get your admission and scholarship decision." data-am="በ24 ሰዓት ውስጥ የUnicaf ተወካይ ያነጋግርዎታል። ዩኒቨርሲቲው እና ስኮላርሺፑ እንዴት እንደሚሠሩ ያስረዳዎታል፤ የትኞቹን ሰነዶች መላክ እንዳለብዎም ይነግርዎታል። ሰነዶቹን ከማመልከቻ ክፍያው ጋር ይልካሉ፣ የUnicafን የእንግሊዝኛ ብቃት ፈተና ይወስዳሉ፣ ከዚያም የቅበላ እና የስኮላርሺፕ ውሳኔዎን ያገኛሉ።">Within 24 hours, a Unicaf representative contacts you. They explain how the university and the scholarship work and tell you which documents to send. You send them with the application fee, take Unicaf's English proficiency test, and then get your admission and scholarship decision.</p>
+          <summary data-en="Can I study fully online from Ethiopia?" data-am="ከኢትዮጵያ ሆኜ ሙሉ በሙሉ በኦንላይን መማር እችላለሁ?">Can I study fully online from Ethiopia?</summary>
+          <p data-en="Yes, for most courses. 39 of the 41 programmes are taught online. Nursing and Medicine are taught on campus in Lusaka, Zambia. Courses are taught in English, and you can talk to FSF in Amharic or English." data-am="አዎ፣ ለአብዛኞቹ ኮርሶች። ከ41 ፕሮግራሞች ውስጥ 39ኙ በኦንላይን ይሰጣሉ። ነርሲንግ እና ሕክምና በሉሳካ፣ ዛምቢያ በካምፓስ ይሰጣሉ። ትምህርቱ በእንግሊዝኛ ይሰጣል፤ FSFን በአማርኛ ወይም በእንግሊዝኛ ማነጋገር ይችላሉ።">Yes, for most courses. 39 of the 41 programmes are taught online. Nursing and Medicine are taught on campus in Lusaka, Zambia. Courses are taught in English, and you can talk to FSF in Amharic or English.</p>
         </details>
       </div>
     </section>
 
-    <section class="follow" aria-label="Follow FSF">
-      <span class="section-tag" data-en="Follow FSF" data-am="FSFን ይከታተሉ">Follow FSF</span>
-      <div class="social-links">
-        <a href="https://www.instagram.com/fsfconsult/" target="_blank" rel="noopener">Instagram ↗</a>
-        <!-- Add FSF's real profile links, then remove "hidden" -->
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener" hidden>Facebook ↗</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" hidden>LinkedIn ↗</a>
+    <!-- Unicaf-approved disclaimer: English only, word for word. Do not translate or shorten. -->
+    <section class="disclaimer" aria-label="Scholarship terms">
+      <p>Scholarship offered by Unicaf through FSF Consultancy's partnership with Unicaf University, Zambia. Up to 82% of tuition fees for bachelor's and master's degrees, up to 75% for doctorates; the amount depends on the programme, country of residence and eligibility. Other fees apply. Terms apply.</p>
+    </section>
+
+    <section class="fsf reveal" id="fsf" aria-labelledby="fsf-title">
+      <div>
+        <img class="fsf-logo" src="assets/fsf-logo-white.svg" width="64" height="44" alt="FSF Consultancy" loading="lazy">
+        <div class="section-tag" data-en="Who applies for you" data-am="ማን ያመለክትልዎታል">Who applies for you</div>
+        <h2 id="fsf-title" data-en="Run by FSF Consultancy, *official partner.*" data-am="በFSF Consultancy የሚመራ፤ *ይፋዊ አጋር።*">Run by FSF Consultancy, <em>official partner.</em></h2>
+        <p data-en="FSF Consultancy is an official partner of Unicaf University, Zambia. We help students in Ethiopia apply, in Amharic or English." data-am="FSF Consultancy የUnicaf ዩኒቨርሲቲ ዛምቢያ ይፋዊ አጋር ነው። በኢትዮጵያ ያሉ ተማሪዎች በአማርኛ ወይም በእንግሊዝኛ እንዲያመለክቱ እንረዳለን።">FSF Consultancy is an official partner of Unicaf University, Zambia. We help students in Ethiopia apply, in Amharic or English.</p>
+        <a class="text-link" href="https://www.instagram.com/fsfconsult/" target="_blank" rel="noopener" data-en="Instagram @fsfconsult ↗" data-am="Instagram @fsfconsult ↗">Instagram @fsfconsult ↗</a>
       </div>
+      <figure class="signing">
+        <picture><source srcset="assets/fsf-unicaf-signing.webp" type="image/webp"><img src="assets/fsf-unicaf-signing.jpg" width="1440" height="666" loading="lazy" decoding="async" alt="Four people from FSF Consultancy and Unicaf smiling at the partnership signing, one holding the signed paper."></picture>
+        <figcaption data-en="FSF and Unicaf University sign their partnership" data-am="FSF እና Unicaf ዩኒቨርሲቲ የአጋርነት ስምምነት ሲፈራረሙ">FSF and Unicaf University sign their partnership</figcaption>
+      </figure>
     </section>
   </main>
 
   <footer>
-    <a class="brand" href="#top" aria-label="FSF home"><img src="assets/fsf-logo-white.svg" alt="FSF Consultancy"></a>
-    <nav aria-label="Footer"><a href="unicaf.html" data-en="Unicaf courses" data-am="የUnicaf ኮርሶች">Unicaf courses</a><a href="#faq" data-en="FAQ" data-am="ጥያቄዎች">FAQ</a><a href="#contact" data-en="Contact" data-am="ያግኙን">Contact</a></nav>
+    <img src="assets/fsf-logo-white.svg" width="52" height="36" alt="FSF Consultancy" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="unicaf.html" data-en="Unicaf courses" data-am="የUnicaf ኮርሶች">Unicaf courses</a>
+      <a href="business.html" data-en="For businesses" data-am="ለንግዶች">For businesses</a>
+      <a href="https://www.instagram.com/fsfconsult/" target="_blank" rel="noopener">Instagram ↗</a>
+    </nav>
     <span>© <span id="year"></span> FSF Consultancy</span>
   </footer>
+
+  <a class="float-cta" href="#apply" aria-hidden="true" tabindex="-1"><span data-en="We can apply for you" data-am="እኛ እናመልክትልዎታለን">We can apply for you</span><span aria-hidden="true">↑</span></a>
 
   <script>
     (function () {
@@ -463,92 +395,105 @@
         }, { threshold: 0.08 });
         reveals.forEach(function (el) { io.observe(el); });
       }
-      // Pause the scholarship strip while it is off screen.
-      var ticker = document.querySelector('.ticker');
-      if (ticker && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) { ticker.classList.toggle('offscreen', !entries[0].isIntersecting); }).observe(ticker);
-      }
     })();
   </script>
   <script src="assets/site.js"></script>
-  <script src="assets/apply.js"></script>
   <script>
-    // WhatsApp buttons appear only once a number is set on <body data-whatsapp="...">.
-    const whatsapp = document.body.dataset.whatsapp.replace(/\D/g, '');
-    if (whatsapp) document.querySelectorAll('[data-whatsapp-link]').forEach(a => { a.href = 'https://wa.me/' + whatsapp; a.hidden = false; });
-
-    const form = document.querySelector('#lead-form');
-    const status = document.querySelector('#form-status');
-    const messageLabel = document.querySelector('#message-label');
-    const contactInput = form.elements.contact;
-
-    // Switch the message prompt to match what the visitor is asking about.
-    const prompts = {
-      student: ["What would you like to study, or what's your question?", 'ምን መማር ይፈልጋሉ? ወይም ጥያቄዎ ምንድን ነው?'],
-      business: ['What does your business need?', 'ንግድዎ ምን ያስፈልገዋል?']
-    };
-    function setTopic(topic) {
-      form.querySelector('#topic-' + topic).checked = true;
-      messageLabel.dataset.en = prompts[topic][0];
-      messageLabel.dataset.am = prompts[topic][1];
-      messageLabel.textContent = FSF.t(...prompts[topic]);
-    }
-    form.querySelectorAll('input[name=topic]').forEach(r => r.addEventListener('change', () => setTopic(r.value)));
-    document.querySelectorAll('a[data-topic]').forEach(a => a.addEventListener('click', () => setTopic(a.dataset.topic)));
-
-    function show(text, isError, isSuccess) {
-      status.textContent = text;
-      status.classList.toggle('error', !!isError);
-      status.classList.toggle('success', !!isSuccess);
-      if (isSuccess) {
-        status.insertAdjacentHTML('afterbegin', '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>');
-      }
-      status.hidden = false;
-    }
-
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      const empty = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
-      if (empty) {
-        show(FSF.t('Please fill in your name, how to reach you, and your message.', 'እባክዎ ስምዎን፣ የመገናኛ መንገድዎን እና መልዕክትዎን ይሙሉ።'), true);
-        empty.focus();
-        return;
-      }
+    /* "We can apply for you" form.
+     * Saved to FSF's Google Sheet as type "apply_for_me" (tab "Apply for me": date, name, phone, email,
+     * level, source, status, notes). Until the sheet script is updated, the same row still lands in the
+     * "Other" tab, with the level and source written in the message. */
+    (function () {
+      const form = document.getElementById('apply-form');
+      const status = document.getElementById('form-status');
+      const done = document.getElementById('apply-done');
       const button = form.querySelector('button[type=submit]');
       const label = button.querySelector('[data-en]');
       const arrow = button.querySelector('.arrow');
-      button.disabled = true;
-      label.textContent = FSF.t('Sending…', 'በመላክ ላይ…');
-      arrow.hidden = true;
-      arrow.insertAdjacentHTML('afterend', '<span class="spinner" aria-hidden="true"></span>');
-      status.hidden = true;
-      try {
-        const data = new FormData(form);
-        const topic = data.get('topic');
-        data.delete('topic');
-        const payload = new URLSearchParams(data);
-        payload.set('type', topic === 'business' ? 'business' : 'student');
-        payload.set('page', topic === 'business' ? 'FSF homepage — business' : 'FSF homepage — student');
-        await FSF.send(form.dataset.endpoint, payload);
-        const name = form.elements.name.value.trim().split(' ')[0];
-        show(FSF.t(
-          `Thank you, ${name}. An FSF officer will get in touch with you within 24 hours.`,
-          `እናመሰግናለን ${name}። የFSF ባለሙያ በ24 ሰዓት ውስጥ ያገኝዎታል።`
-        ), false, true);
-        form.reset();
-        setTopic('student');
-      } catch (error) {
-        show(FSF.t(
-          "Your message couldn't be sent. Check your internet connection and try again, or message us on Instagram @fsfconsult.",
-          'መልዕክቱ አልተላከም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ፤ ወይም በInstagram @fsfconsult ያግኙን።'
-        ), true);
-      } finally {
-        button.disabled = false;
-        label.textContent = FSF.t(label.dataset.en, label.dataset.am);
-        arrow.hidden = false;
-        button.querySelector('.spinner')?.remove();
+
+      // Where the visitor came from: kept for the visit, so it survives moving between pages.
+      function findSource() {
+        const q = new URLSearchParams(location.search);
+        const src = (q.get('utm_source') || '').toLowerCase();
+        const medium = (q.get('utm_medium') || '').toLowerCase();
+        let ref = '';
+        try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+        if (ref === location.hostname) ref = '';
+        if (/^(paid|paid_social|cpc|ppc|ad|ads)$/.test(medium)) return 'ad';
+        if (/^(ig|instagram)/.test(src) || /instagram\.com$/.test(ref)) return 'instagram';
+        if (/^(fb|facebook)/.test(src) || /(facebook\.com|fb\.com)$/.test(ref)) return 'facebook';
+        if (/tiktok/.test(src) || /tiktok\.com$/.test(ref)) return 'tiktok';
+        if (/whatsapp/.test(src) || /whatsapp\.com$/.test(ref)) return 'whatsapp';
+        if (src) return src.replace(/[^a-z0-9_-]/g, '').slice(0, 30) || 'website';
+        if (ref) return 'website (' + ref.replace(/^www\./, '').slice(0, 40) + ')';
+        return 'website';
       }
-    });
+      let source = '';
+      try { source = sessionStorage.getItem('fsf-source') || ''; } catch (e) {}
+      if (!source) { source = findSource(); try { sessionStorage.setItem('fsf-source', source); } catch (e) {} }
+
+      function fail(en, am, field) {
+        status.textContent = FSF.t(en, am);
+        status.hidden = false;
+        if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+      }
+      form.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); });
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        status.hidden = true;
+        const f = form.elements;
+        const name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
+        const level = (form.querySelector('input[name=level]:checked') || {}).value || '';
+        if (!name) return fail('Please write your name.', 'እባክዎ ስምዎን ይጻፉ።', f.name);
+        if (phone.replace(/\D/g, '').length < 9) return fail('Please check your phone number.', 'እባክዎ ስልክ ቁጥርዎን ያረጋግጡ።', f.phone);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please check your email address.', 'እባክዎ ኢሜይልዎን ያረጋግጡ።', f.email);
+        if (!level) return fail("Please choose Bachelor's, Master's or Doctorate.", 'እባክዎ ባችለር፣ ማስተርስ ወይም ዶክትሬት ይምረጡ።', document.getElementById('level-bachelor'));
+
+        button.disabled = true;
+        label.textContent = FSF.t('Sending…', 'በመላክ ላይ…');
+        arrow.hidden = true;
+        arrow.insertAdjacentHTML('afterend', '<span class="spinner" aria-hidden="true"></span>');
+        try {
+          const payload = new URLSearchParams({
+            type: 'apply_for_me', name, phone, email, level, source,
+            website: f.website.value,
+            course: level,
+            message: 'Apply for me. Level: ' + level + '. Source: ' + source + '.',
+            page: 'Landing page: apply for me (' + (document.documentElement.lang === 'am' ? 'Amharic' : 'English') + ')'
+          });
+          await FSF.send(form.dataset.endpoint, payload);
+          form.hidden = true;
+          form.previousElementSibling.hidden = true;
+          done.hidden = false;
+          done.focus();
+          document.dispatchEvent(new CustomEvent('fsf:applied'));
+        } catch (error) {
+          fail("Your details couldn't be sent. Check your internet connection and try again, or message us on Instagram @fsfconsult.",
+               'ዝርዝሮችዎ አልተላኩም። የኢንተርኔት ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ፤ ወይም በInstagram @fsfconsult ያግኙን።');
+        } finally {
+          button.disabled = false;
+          label.textContent = FSF.t(label.dataset.en, label.dataset.am);
+          arrow.hidden = false;
+          button.querySelector('.spinner')?.remove();
+        }
+      });
+
+      // Phones: show the "back to the form" button once the form is off screen (hidden again after sending).
+      const cta = document.querySelector('.float-cta');
+      const card = document.getElementById('apply');
+      let sent = false;
+      document.addEventListener('fsf:applied', () => { sent = true; cta.classList.remove('show'); });
+      if (cta && 'IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          const away = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+          cta.classList.toggle('show', away && !sent);
+          cta.setAttribute('aria-hidden', away && !sent ? 'false' : 'true');
+          cta.tabIndex = away && !sent ? 0 : -1;
+        }).observe(card);
+        cta.addEventListener('click', e => { e.preventDefault(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => form.elements.name.focus({ preventScroll: true }), 500); });
+      }
+    })();
   </script>
 </body>
 </html>
