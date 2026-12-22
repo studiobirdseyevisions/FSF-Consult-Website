@@ -221,6 +221,7 @@
       .apply-card h2 span{font-size:14px}
       .apply-form{gap:10px}
       .field input,.field select{height:46px}
+      .apply-form .edu,.apply-form .country{grid-column:1/-1}
       .float-cta{display:flex}
       .fsf{margin:0 8px}
     }
@@ -282,8 +283,8 @@
                 <input type="radio" name="level" id="level-doctorate" value="Doctorate"><label for="level-doctorate" data-en="Doctorate" data-am="ዶክትሬት">Doctorate</label>
               </div>
             </fieldset>
-            <label class="field wide"><span data-en="Programme" data-am="ፕሮግራም">Programme</span><select name="programme" required disabled><option value="" data-en="Choose a level first" data-am="መጀመሪያ ደረጃ ይምረጡ">Choose a level first</option></select></label>
-            <label class="field"><span data-en="Highest education so far" data-am="እስካሁን ያለዎት ከፍተኛ ትምህርት">Highest education so far</span><select name="education" required>
+            <label class="field wide after-level" hidden><span data-en="Programme" data-am="ፕሮግራም">Programme</span><select name="programme" required disabled><option value="" data-en="Choose a level first" data-am="መጀመሪያ ደረጃ ይምረጡ">Choose a level first</option></select></label>
+            <label class="field after-level edu" hidden><span data-en="Highest education so far" data-am="እስካሁን ያለዎት ከፍተኛ ትምህርት">Highest education so far</span><select name="education" required>
                 <option value="" data-en="Choose…" data-am="ይምረጡ…">Choose…</option>
                 <option value='GCE "A levels" or High School Diploma' data-en="High school diploma / Grade 12 / A levels" data-am="የሁለተኛ ደረጃ ዲፕሎማ / 12ኛ ክፍል / A level">High school diploma / Grade 12 / A levels</option>
                 <option value='BTEC HND' data-en="BTEC HND" data-am="BTEC HND">BTEC HND</option>
@@ -295,7 +296,7 @@
                 <option value='Doctoral Degree' data-en="Doctoral degree" data-am="የዶክትሬት ዲግሪ">Doctoral degree</option>
                 <option value='Other' data-en="Other" data-am="ሌላ">Other</option>
               </select></label>
-            <label class="field"><span data-en="Country you live in" data-am="የሚኖሩበት ሀገር">Country you live in</span><select name="country" required>
+            <label class="field after-level country" hidden><span data-en="Country you live in" data-am="የሚኖሩበት ሀገር">Country you live in</span><select name="country" required>
                 <option selected>Ethiopia</option>
                 <option>Eritrea</option>
                 <option>Kenya</option>
@@ -310,7 +311,7 @@
             <label class="honeypot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
             <button class="button" type="submit"><span data-en="We can apply for you" data-am="እኛ እናመልክትልዎታለን">We can apply for you</span><span class="arrow" aria-hidden="true">→</span></button>
             <p class="consent" data-en="By sending, you let FSF submit your application to Unicaf for you." data-am="በመላክዎ FSF ማመልከቻዎን ለUnicaf እንዲያስገባልዎ ይፈቅዳሉ።">By sending, you let FSF submit your application to Unicaf for you.</p>
-            <p class="consent terms-links"><span data-en="Unicaf's terms apply:" data-am="የUnicaf ደንቦች ተፈጻሚ ናቸው፦">Unicaf's terms apply:</span> <a href="https://www.unicaf.org/terms-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a> · <a href="https://www.unicaf.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></p>
+            <p class="consent terms-links"><span data-en="By sending, you also agree to Unicaf's:" data-am="በመላክዎ በተጨማሪ በUnicaf የሚከተሉት ደንቦች ይስማማሉ፦">By sending, you also agree to Unicaf's:</span> <a href="https://www.unicaf.org/terms-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a>, <a href="https://www.unicaf.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>, <a href="https://www.unicaf.org/cookie-notice/" target="_blank" rel="noopener">Cookie Policy</a>, <a href="https://www.unicaf.org/recording-policy/" target="_blank" rel="noopener">Recording Policy</a>.</p>
             <p class="form-status" id="form-status" role="alert" hidden></p>
           </form>
           <div class="apply-done" id="apply-done" role="status" tabindex="-1" hidden>
@@ -483,11 +484,11 @@
         const keep = programme.value;
         programme.innerHTML = '';
         const add = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; programme.appendChild(o); };
-        add('', FSF.t('Choose a programme', 'ፕሮግራም ይምረጡ'));
-        PROGRAMMES[level].forEach(p => add(p, p));
         add('Not sure yet', FSF.t('Not sure yet: FSF will help me choose', 'እስካሁን አልወሰንኩም፤ FSF እንድመርጥ ይርዳኝ'));
+        PROGRAMMES[level].forEach(p => add(p, p));
         programme.disabled = false;
-        if ([...programme.options].some(o => o.value === keep)) programme.value = keep;
+        programme.value = [...programme.options].some(o => o.value === keep) ? keep : 'Not sure yet';
+        form.querySelectorAll('.after-level').forEach(el => { el.hidden = false; });
       }
       form.querySelectorAll('input[name=level]').forEach(r => r.addEventListener('change', fillProgrammes));
       document.addEventListener('fsf:lang', fillProgrammes);
@@ -533,7 +534,6 @@
         if (phone.replace(/\D/g, '').length < 9) return fail('Please check your phone number.', 'እባክዎ ስልክ ቁጥርዎን ያረጋግጡ።', f.phone);
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please check your email address.', 'እባክዎ ኢሜይልዎን ያረጋግጡ።', f.email);
         if (!level) return fail("Please choose Bachelor's, Master's or Doctorate.", 'እባክዎ ባችለር፣ ማስተርስ ወይም ዶክትሬት ይምረጡ።', document.getElementById('level-bachelor'));
-        if (!prog) return fail('Please choose a programme, or "Not sure yet".', 'እባክዎ ፕሮግራም ይምረጡ፤ ወይም "እስካሁን አልወሰንኩም" ይምረጡ።', f.programme);
         if (!education) return fail('Please choose your highest education so far.', 'እባክዎ እስካሁን ያለዎትን ከፍተኛ ትምህርት ይምረጡ።', f.education);
 
         button.disabled = true;
