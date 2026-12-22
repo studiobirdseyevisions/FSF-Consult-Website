@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap"></noscript>
   <script>(function(d){var c=d.documentElement.classList,n=navigator,k=n.connection||{};c.add("js");if(k.saveData||/(^|-)2g$/.test(k.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))c.add("lite");if(n.deviceMemory&&n.deviceMemory<=4)c.add("calm")})(document)</script>
-  <link rel="preload" as="image" href="assets/glass-hero.webp" type="image/webp" media="(min-width:901px)">
+  <link rel="preload" as="image" href="assets/unicaf-campus-aerial-720.webp" type="image/webp" media="(max-width:760px)">
+  <link rel="preload" as="image" href="assets/unicaf-campus-aerial-1600.webp" type="image/webp" media="(min-width:761px)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FSF Consultancy">
   <meta property="og:title" content="Study at Unicaf University. We can apply for you.">
@@ -25,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Study at Unicaf University. We can apply for you.</title>
   <style>
-    :root{--navy:#2842a0;--ink:#141414;--muted:#3a3a3a;--paper:#f0efef;--line:#2842a040;--night:#0a0b18;--sans:'General Sans','Avenir Next',Arial,sans-serif;--ease-out:cubic-bezier(.2,.7,.2,1)}
+    :root{--unicaf:#db1a52;--unicaf-yellow:#fab600;--navy:#2842a0;--ink:#141414;--muted:#3a3a3a;--paper:#f0efef;--line:#2842a040;--night:#0a0b18;--sans:'General Sans','Avenir Next',Arial,sans-serif;--ease-out:cubic-bezier(.2,.7,.2,1)}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:24px}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -48,8 +49,10 @@
     .text-link:hover{text-decoration-thickness:2px}
 
     /* 1. First screen: Unicaf campus, Unicaf logo, headline and the form */
-    .lead{position:relative;color:var(--paper);overflow:hidden;background:radial-gradient(ellipse at 80% 20%,#2842a0 0%,transparent 55%),var(--slats,none),var(--night)}
-    @media(min-width:901px){html:not(.lite) .lead{background:linear-gradient(90deg,#0a0b18 0%,#0a0b18e6 30%,#0a0b1800 60%),url("assets/glass-hero.webp") no-repeat right center/cover,var(--night)}}
+    /* Campus photo at the back, FSF glass on top (screen blend: the glass shows, its dark background drops out) */
+    .lead{position:relative;color:var(--paper);overflow:hidden;background:linear-gradient(90deg,#0a0b18f2 0%,#0a0b18c4 36%,#0a0b1870 68%,#0a0b1861 100%),url("assets/unicaf-campus-aerial-1600.webp") center 42%/cover no-repeat,var(--night)}
+    .lead:before{content:"";position:absolute;inset:0;background:url("assets/glass-hero.webp") right center/cover no-repeat;mix-blend-mode:screen;opacity:.9;pointer-events:none}
+    .lite .lead:before{display:none}
     .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(1160px,calc(100% - 32px));height:66px;padding:0 10px 0 clamp(16px,2.4vw,26px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:999px;color:var(--paper)}
     .brand img{display:block;width:58px;height:40px;object-fit:contain}
     .nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);font-size:14px}
@@ -61,16 +64,15 @@
     .unicaf-logo{display:block;width:clamp(130px,12vw,160px);height:auto}
     .partners .x{font-size:18px;opacity:.6}
     .fsf-mini{display:block;width:46px;height:auto;opacity:.95}
-    .ticker{overflow:hidden;background:var(--navy);color:var(--paper);padding:12px 0}
+    .ticker{overflow:hidden;background:var(--unicaf);color:var(--paper);padding:12px 0}
     .ticker-track{display:flex;width:max-content;animation:ticker 40s linear infinite}
     .ticker-track span{padding:0 28px;font-size:14px;font-weight:650;white-space:nowrap}
     .ticker-track span:after{content:"✳";margin-left:56px;opacity:.7}
     @keyframes ticker{to{transform:translateX(-50%)}}
     .lite .ticker-track{animation:none}
     .lead-inner{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(36px,6vh,72px) clamp(20px,5vw,64px) clamp(48px,8vh,88px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;min-height:min(100svh,860px);padding-top:clamp(120px,16vh,150px)}
-    .offered{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
-    .offered:before{content:"";height:1px;width:30px;background:currentColor}
-    .lead h1{font-size:clamp(42px,5vw,74px);line-height:.98;letter-spacing:-.055em;font-weight:760;margin:20px 0 22px;text-wrap:balance}
+    .offered{display:inline-flex;align-items:center;gap:12px;margin:0;padding:8px 14px;border-radius:999px;background:var(--unicaf);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+        .lead h1{font-size:clamp(42px,5vw,74px);line-height:.98;letter-spacing:-.055em;font-weight:760;margin:20px 0 22px;text-wrap:balance}
     .lead h1 em{font-weight:760;color:#c9d3ff}
     .terms-mark{color:inherit;text-decoration:none}
     .offer{font-size:clamp(18px,1.7vw,22px);line-height:1.45;margin:0;max-width:540px;font-weight:600}
@@ -115,10 +117,11 @@
     .step p{font-size:16px;line-height:1.6;color:var(--muted);margin:0}
 
     /* 3. Campus gallery: real Unicaf photos only */
-    .campus{padding:0 clamp(14px,3vw,40px) clamp(60px,8vw,100px)}
+    .campus{padding:clamp(56px,7vw,96px) clamp(14px,3vw,40px) clamp(40px,5vw,64px)}
+    .campus-intro{max-width:620px;margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
     .campus-head{max-width:1180px;margin:0 auto clamp(22px,3vw,34px);padding:0 13px}
     @media(min-width:1300px){.campus-head{padding:0}}
-    .campus-gallery-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,clamp(190px,22vw,300px));gap:10px;max-width:1400px;margin:0 auto}
+    .campus-gallery-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(2,clamp(210px,25vw,340px));gap:10px;max-width:1400px;margin:0 auto}
     .campus-gallery-grid figure{position:relative;overflow:hidden;margin:0;background:var(--ink);border-radius:14px}
     .campus-gallery-grid figure:first-child{grid-row:span 2}
     .campus-gallery-grid img{width:100%;height:100%;object-fit:cover;display:block}
@@ -127,8 +130,10 @@
     /* 4. Why Unicaf */
     .why{padding:clamp(72px,9vw,120px) clamp(22px,7vw,96px);background:#e6e5ea}
     .why-grid{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .why-grid li{padding:clamp(22px,3vw,32px);border-radius:18px;background:var(--paper);border:1px solid var(--line)}
-    .why-grid h3{font-size:21px;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px;color:var(--navy)}
+    .why-grid li{padding:clamp(22px,3vw,32px);border-radius:18px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--unicaf)}
+    .why-grid h3{font-size:21px;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px;color:var(--unicaf)}
+    .why-grid h3:before{content:"✓";display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;border-radius:50%;background:var(--unicaf-yellow);color:#2b2a29;font-size:14px;vertical-align:2px}
+    .campus .section-tag,.why .section-tag{color:var(--unicaf)}
     .why-grid p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
     .why .text-link{margin-top:18px}
 
@@ -199,9 +204,10 @@
       .unicaf-logo{width:112px}
       .fsf-mini{width:38px}
       .lead-inner{min-height:0;gap:18px;padding:86px 14px 28px}
+      .lead{background:linear-gradient(180deg,#0a0b18a6 0%,#0a0b1873 30%,#0a0b18d9 62%,var(--night) 80%),url("assets/unicaf-campus-aerial-720.webp") center top/auto 560px no-repeat,var(--night)}
+      .lead:before{background:url("assets/glass-hero-phone.webp") center top/100% auto no-repeat;opacity:.42}
       .lead-copy{padding:0 4px}
       .offered{font-size:11px;gap:10px}
-      .offered:before{width:20px}
       .lead h1{font-size:clamp(30px,8.6vw,40px);margin:12px 0 10px;line-height:1.02}
       .offer{font-size:16px}
       .partner-line{display:none}
@@ -224,6 +230,7 @@
       html:not(.lite):not(.calm) .float-cta{-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);background:var(--sheen),#2842a0d9}
     }
     .fsf{background:var(--slats),var(--night)}
+    .step:nth-child(3):before{background:linear-gradient(180deg,#e8346a,#db1a52 70%)}
     .apply-form .button:not([disabled]):hover{background:linear-gradient(180deg,#2d449f,#1d3180)}
   </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
@@ -284,6 +291,21 @@
 
     <div class="ticker" aria-hidden="true"><div class="ticker-track"><span data-en="Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you" data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ* · ባችለር · ማስተርስ · እኛ እናመልክትልዎታለን">Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you</span><span data-en="Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you" data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ* · ባችለር · ማስተርስ · እኛ እናመልክትልዎታለን">Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you</span></div></div>
 
+    <section class="campus" id="campus" aria-labelledby="campus-title">
+      <div class="campus-head">
+        <div class="section-tag" data-en="The campus" data-am="ካምፓሱ">The campus</div>
+        <h2 id="campus-title" data-en="Unicaf University, *Zambia.*" data-am="Unicaf ዩኒቨርሲቲ፣ *ዛምቢያ።*">Unicaf University, <em>Zambia.</em></h2>
+        <p class="campus-intro" data-en="The campus is in Lusaka. Most students study fully online from home, and a few programmes, such as Nursing and Medicine, are taught here on campus." data-am="ካምፓሱ በሉሳካ ይገኛል። አብዛኞቹ ተማሪዎች ከቤታቸው ሙሉ በሙሉ በኦንላይን ይማራሉ፤ እንደ ነርሲንግ እና ሕክምና ያሉ ጥቂት ፕሮግራሞች እዚህ ካምፓስ ውስጥ ይሰጣሉ።">The campus is in Lusaka. Most students study fully online from home, and a few programmes, such as Nursing and Medicine, are taught here on campus.</p>
+      </div>
+      <div class="campus-gallery-grid">
+        <figure><picture><source srcset="assets/unicaf-campus-students-720.webp" type="image/webp"><img src="assets/unicaf-campus-students-720.jpg" width="720" height="1079" loading="lazy" decoding="async" alt="Two students at the glass entrance of Unicaf University" style="object-position:center 6%"></picture><figcaption data-en="Unicaf University, Lusaka" data-am="Unicaf ዩኒቨርሲቲ፣ ሉሳካ">Unicaf University, Lusaka</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-campus-aerial-720.webp" type="image/webp"><img src="assets/unicaf-campus-aerial-720.jpg" width="720" height="405" loading="lazy" decoding="async" alt="Aerial view of Unicaf University campus"></picture><figcaption data-en="The campus from above" data-am="ካምፓሱ ከላይ ሲታይ">The campus from above</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-student-community-720.webp" type="image/webp"><img src="assets/unicaf-student-community-720.jpg" width="720" height="1079" loading="lazy" decoding="async" alt="Two Unicaf students on campus" style="object-position:center 25%"></picture><figcaption data-en="Students on campus" data-am="ተማሪዎች በካምፓስ">Students on campus</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-lab-science-720.webp" type="image/webp"><img src="assets/unicaf-lab-science-720.jpg" width="720" height="1064" loading="lazy" decoding="async" alt="Unicaf student working in a science laboratory"></picture><figcaption data-en="Science labs" data-am="የሳይንስ ቤተ ሙከራዎች">Science labs</figcaption></figure>
+        <figure><picture><source srcset="assets/unicaf-lab-research-720.webp" type="image/webp"><img src="assets/unicaf-lab-research-720.jpg" width="720" height="999" loading="lazy" decoding="async" alt="Unicaf student using a microscope in a laboratory"></picture><figcaption data-en="Hands-on research" data-am="በተግባር ምርምር">Hands-on research</figcaption></figure>
+      </div>
+    </section>
+
     <section class="how reveal" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-tag" data-en="How it works" data-am="እንዴት እንደሚሠራ">How it works</div>
@@ -302,20 +324,6 @@
             <p data-en="A Unicaf representative contacts you about your scholarship, the documents to send and your start date." data-am="የUnicaf ተወካይ ስለ ስኮላርሺፕዎ፣ ስለሚልኳቸው ሰነዶች እና ስለ መጀመሪያ ቀንዎ ያነጋግርዎታል።">A Unicaf representative contacts you about your scholarship, the documents to send and your start date.</p>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <section class="campus reveal" id="campus" aria-labelledby="campus-title">
-      <div class="campus-head">
-        <div class="section-tag" data-en="The campus" data-am="ካምፓሱ">The campus</div>
-        <h2 id="campus-title" data-en="Unicaf University, *Zambia.*" data-am="Unicaf ዩኒቨርሲቲ፣ *ዛምቢያ።*">Unicaf University, <em>Zambia.</em></h2>
-      </div>
-      <div class="campus-gallery-grid">
-        <figure><picture><source srcset="assets/unicaf-campus-students-720.webp" type="image/webp"><img src="assets/unicaf-campus-students-720.jpg" width="720" height="1079" loading="lazy" decoding="async" alt="Two students at the glass entrance of Unicaf University" style="object-position:center 6%"></picture><figcaption data-en="Welcome to Unicaf" data-am="እንኳን ወደ Unicaf በደህና መጡ">Welcome to Unicaf</figcaption></figure>
-        <figure><picture><source srcset="assets/unicaf-campus-aerial-720.webp" type="image/webp"><img src="assets/unicaf-campus-aerial-720.jpg" width="720" height="405" loading="lazy" decoding="async" alt="Aerial view of Unicaf University campus"></picture><figcaption data-en="A place to grow" data-am="የእድገት ቦታ">A place to grow</figcaption></figure>
-        <figure><picture><source srcset="assets/unicaf-student-community-720.webp" type="image/webp"><img src="assets/unicaf-student-community-720.jpg" width="720" height="1079" loading="lazy" decoding="async" alt="Two Unicaf students on campus" style="object-position:center 25%"></picture><figcaption data-en="Your people" data-am="የእርስዎ ማኅበረሰብ">Your people</figcaption></figure>
-        <figure><picture><source srcset="assets/unicaf-lab-science-720.webp" type="image/webp"><img src="assets/unicaf-lab-science-720.jpg" width="720" height="1064" loading="lazy" decoding="async" alt="Unicaf student working in a science laboratory"></picture><figcaption data-en="Hands-on learning" data-am="በተግባር መማር">Hands-on learning</figcaption></figure>
-        <figure><picture><source srcset="assets/unicaf-lab-research-720.webp" type="image/webp"><img src="assets/unicaf-lab-research-720.jpg" width="720" height="999" loading="lazy" decoding="async" alt="Unicaf student using a microscope in a laboratory"></picture><figcaption data-en="Explore your field" data-am="ዘርፍዎን ያስሱ">Explore your field</figcaption></figure>
       </div>
     </section>
 
