@@ -86,9 +86,13 @@
     .apply-card h2 span{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:4px}
     .apply-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
-    .field input{width:100%;height:48px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid #2842a055;padding:0 13px;border-radius:10px;outline:none}
-    .field input:focus{border-color:var(--navy);box-shadow:0 0 0 3px #2842a026}
-    .field input[aria-invalid=true]{border-color:#b3261e}
+    .field input,.field select{width:100%;height:48px;font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:#fff;border:1px solid #2842a055;padding:0 13px;border-radius:10px;outline:none}
+    .field select{padding:0 10px;appearance:auto;text-overflow:ellipsis}
+    .field select:disabled{color:#777;background:#f5f5f7}
+    .terms-links{margin-top:-6px}
+    .terms-links a{text-decoration:underline;text-underline-offset:2px}
+    .field input:focus,.field select:focus{border-color:var(--navy);box-shadow:0 0 0 3px #2842a026}
+    .field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:#b3261e}
     .wide{grid-column:1/-1}
     .level{grid-column:1/-1;border:0;margin:0;padding:0;min-width:0}
     .level legend{font-size:13px;font-weight:700;margin-bottom:6px;padding:0}
@@ -216,7 +220,7 @@
       .apply-card h2{font-size:19px;margin-bottom:12px}
       .apply-card h2 span{font-size:14px}
       .apply-form{gap:10px}
-      .field input{height:46px}
+      .field input,.field select{height:46px}
       .float-cta{display:flex}
       .fsf{margin:0 8px}
     }
@@ -266,9 +270,10 @@
           <span id="contact"></span>
           <h2 data-en="Leave your details. *We'll call you within 24 hours. FSF's help is free.*" data-am="ዝርዝሮችዎን ይተዉልን። *በ24 ሰዓት ውስጥ እንደውልልዎታለን። የFSF እገዛ በነጻ ነው።*">Leave your details. <em>We'll call you within 24 hours. FSF's help is free.</em></h2>
           <form class="apply-form" id="apply-form" novalidate data-endpoint="https://script.google.com/macros/s/AKfycbxrtbl-E2Rv7o9htQPBmwVX5n3tqvkfEoLr5PPU3yhsClYQeSZq_7_OOcGBT4_51nipuw/exec">
-            <label class="field"><span data-en="Your name" data-am="ስምዎ">Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+            <label class="field"><span data-en="First name" data-am="ስም">First name</span><input name="first_name" autocomplete="given-name" required maxlength="60"></label>
+            <label class="field"><span data-en="Last name" data-am="የአባት ስም">Last name</span><input name="last_name" autocomplete="family-name" required maxlength="60"></label>
             <label class="field"><span data-en="Phone" data-am="ስልክ ቁጥር">Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="40" placeholder="09… / +251…"></label>
-            <label class="field wide"><span data-en="Email" data-am="ኢሜይል">Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160"></label>
+            <label class="field"><span data-en="Email" data-am="ኢሜይል">Email</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="160"></label>
             <fieldset class="level">
               <legend data-en="What do you want to study?" data-am="ምን ደረጃ መማር ይፈልጋሉ?">What do you want to study?</legend>
               <div class="level-options">
@@ -277,9 +282,35 @@
                 <input type="radio" name="level" id="level-doctorate" value="Doctorate"><label for="level-doctorate" data-en="Doctorate" data-am="ዶክትሬት">Doctorate</label>
               </div>
             </fieldset>
+            <label class="field wide"><span data-en="Programme" data-am="ፕሮግራም">Programme</span><select name="programme" required disabled><option value="" data-en="Choose a level first" data-am="መጀመሪያ ደረጃ ይምረጡ">Choose a level first</option></select></label>
+            <label class="field"><span data-en="Highest education so far" data-am="እስካሁን ያለዎት ከፍተኛ ትምህርት">Highest education so far</span><select name="education" required>
+                <option value="" data-en="Choose…" data-am="ይምረጡ…">Choose…</option>
+                <option value='GCE "A levels" or High School Diploma' data-en="High school diploma / Grade 12 / A levels" data-am="የሁለተኛ ደረጃ ዲፕሎማ / 12ኛ ክፍል / A level">High school diploma / Grade 12 / A levels</option>
+                <option value='BTEC HND' data-en="BTEC HND" data-am="BTEC HND">BTEC HND</option>
+                <option value='Foundation degree' data-en="Foundation degree" data-am="ፋውንዴሽን ዲግሪ">Foundation degree</option>
+                <option value='Bachelor degree' data-en="Bachelor's degree" data-am="የባችለር ዲግሪ">Bachelor's degree</option>
+                <option value='Postgraduate certificate' data-en="Postgraduate certificate" data-am="የድህረ ምረቃ ሰርተፍኬት">Postgraduate certificate</option>
+                <option value='Post graduate diploma' data-en="Postgraduate diploma" data-am="የድህረ ምረቃ ዲፕሎማ">Postgraduate diploma</option>
+                <option value='Masters degree' data-en="Master's degree" data-am="የማስተርስ ዲግሪ">Master's degree</option>
+                <option value='Doctoral Degree' data-en="Doctoral degree" data-am="የዶክትሬት ዲግሪ">Doctoral degree</option>
+                <option value='Other' data-en="Other" data-am="ሌላ">Other</option>
+              </select></label>
+            <label class="field"><span data-en="Country you live in" data-am="የሚኖሩበት ሀገር">Country you live in</span><select name="country" required>
+                <option selected>Ethiopia</option>
+                <option>Eritrea</option>
+                <option>Kenya</option>
+                <option>Somalia</option>
+                <option>Djibouti</option>
+                <option>Sudan</option>
+                <option>South Sudan</option>
+                <option>Saudi Arabia</option>
+                <option>United Arab Emirates</option>
+                <option value="Other" data-en="Other country" data-am="ሌላ ሀገር">Other country</option>
+              </select></label>
             <label class="honeypot" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
             <button class="button" type="submit"><span data-en="We can apply for you" data-am="እኛ እናመልክትልዎታለን">We can apply for you</span><span class="arrow" aria-hidden="true">→</span></button>
             <p class="consent" data-en="By sending, you let FSF submit your application to Unicaf for you." data-am="በመላክዎ FSF ማመልከቻዎን ለUnicaf እንዲያስገባልዎ ይፈቅዳሉ።">By sending, you let FSF submit your application to Unicaf for you.</p>
+            <p class="consent terms-links"><span data-en="Unicaf's terms apply:" data-am="የUnicaf ደንቦች ተፈጻሚ ናቸው፦">Unicaf's terms apply:</span> <a href="https://www.unicaf.org/terms-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a> · <a href="https://www.unicaf.org/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></p>
             <p class="form-status" id="form-status" role="alert" hidden></p>
           </form>
           <div class="apply-done" id="apply-done" role="status" tabindex="-1" hidden>
@@ -443,6 +474,24 @@
       const label = button.querySelector('[data-en]');
       const arrow = button.querySelector('.arrow');
 
+      // Unicaf University (Zambia) programmes, exactly as named on Unicaf's application form (checked 22 Dec 2026).
+      const PROGRAMMES = {"Bachelor's": ["Bachelor of Arts in English Language and Literature", "Bachelor of Arts in Public Administration and International Relations", "Bachelor of Arts in Public Relations and Mass Communication", "Bachelor of Business Administration", "Bachelor of Education in Pre-Primary Education", "Bachelor of Education in Primary Education", "Bachelor of Hospitality Management", "Bachelor of Human Resource Management", "Bachelor of Laws (LLB)", "Bachelor of Marketing", "Bachelor of Medicine and Bachelor of Surgery (MB ChB)", "Bachelor of Occupational Health and Safety Management", "Bachelor of Project Management", "Bachelor of Science in Accounting and Finance", "Bachelor of Science in Nursing"], "Master's": ["Master of Arts in Educational Leadership and Management", "Master of Arts in English Literature", "Master of Business Administration", "Master of Business Administration in Finance", "Master of Business Administration in Health Management", "Master of Business Administration in Human Resource Management", "Master of Business Administration in Management", "Master of Business Administration in Management Information Systems", "Master of Business Administration in Marketing", "Master of Business Administration in Oil, Gas and Energy Management", "Master of Business Administration in Project Management", "Master of Education", "Master of Laws", "Master of Public Administration", "Master of Science in Computer Science", "Master of Science in Entrepreneurship and Innovation", "Master of Science in Healthcare Management", "Master of Science in Managerial Psychology", "Master of Science in Sustainable Development", "Master of Science in Web Design and Development"], "Doctorate": ["Doctor of Philosophy (PhD) in Business", "Doctor of Philosophy (PhD) in Education", "Doctor of Philosophy (PhD) in Law and Politics", "Doctor of Philosophy (PhD) in Public Health", "Doctorate of Business Administration (DBA)", "Doctorate of Education (EdD)"]};
+      const programme = form.elements.programme;
+      function fillProgrammes() {
+        const level = (form.querySelector('input[name=level]:checked') || {}).value;
+        if (!level) return;
+        const keep = programme.value;
+        programme.innerHTML = '';
+        const add = (value, text) => { const o = document.createElement('option'); o.value = value; o.textContent = text; programme.appendChild(o); };
+        add('', FSF.t('Choose a programme', 'ፕሮግራም ይምረጡ'));
+        PROGRAMMES[level].forEach(p => add(p, p));
+        add('Not sure yet', FSF.t('Not sure yet: FSF will help me choose', 'እስካሁን አልወሰንኩም፤ FSF እንድመርጥ ይርዳኝ'));
+        programme.disabled = false;
+        if ([...programme.options].some(o => o.value === keep)) programme.value = keep;
+      }
+      form.querySelectorAll('input[name=level]').forEach(r => r.addEventListener('change', fillProgrammes));
+      document.addEventListener('fsf:lang', fillProgrammes);
+
       // Where the visitor came from: kept for the visit, so it survives moving between pages.
       function findSource() {
         const q = new URLSearchParams(location.search);
@@ -475,12 +524,17 @@
         event.preventDefault();
         status.hidden = true;
         const f = form.elements;
-        const name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
+        const first = f.first_name.value.trim(), last = f.last_name.value.trim(), name = (first + ' ' + last).trim();
+        const phone = f.phone.value.trim(), email = f.email.value.trim();
         const level = (form.querySelector('input[name=level]:checked') || {}).value || '';
-        if (!name) return fail('Please write your name.', 'እባክዎ ስምዎን ይጻፉ።', f.name);
+        const prog = f.programme.value, education = f.education.value, country = f.country.value;
+        if (!first) return fail('Please write your first name.', 'እባክዎ ስምዎን ይጻፉ።', f.first_name);
+        if (!last) return fail('Please write your last name.', 'እባክዎ የአባት ስምዎን ይጻፉ።', f.last_name);
         if (phone.replace(/\D/g, '').length < 9) return fail('Please check your phone number.', 'እባክዎ ስልክ ቁጥርዎን ያረጋግጡ።', f.phone);
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please check your email address.', 'እባክዎ ኢሜይልዎን ያረጋግጡ።', f.email);
         if (!level) return fail("Please choose Bachelor's, Master's or Doctorate.", 'እባክዎ ባችለር፣ ማስተርስ ወይም ዶክትሬት ይምረጡ።', document.getElementById('level-bachelor'));
+        if (!prog) return fail('Please choose a programme, or "Not sure yet".', 'እባክዎ ፕሮግራም ይምረጡ፤ ወይም "እስካሁን አልወሰንኩም" ይምረጡ።', f.programme);
+        if (!education) return fail('Please choose your highest education so far.', 'እባክዎ እስካሁን ያለዎትን ከፍተኛ ትምህርት ይምረጡ።', f.education);
 
         button.disabled = true;
         label.textContent = FSF.t('Sending…', 'በመላክ ላይ…');
@@ -488,10 +542,11 @@
         arrow.insertAdjacentHTML('afterend', '<span class="spinner" aria-hidden="true"></span>');
         try {
           const payload = new URLSearchParams({
-            type: 'apply_for_me', name, phone, email, level, source,
+            type: 'apply_for_me', name, first_name: first, last_name: last, phone, email, country,
+            level, programme: prog, education, source,
             website: f.website.value,
-            course: level,
-            message: 'Apply for me. Level: ' + level + '. Source: ' + source + '.',
+            course: level + ': ' + prog,
+            message: 'Apply for me. ' + level + ': ' + prog + '. Education: ' + education + '. Country: ' + country + '. Source: ' + source + '.',
             page: 'Landing page: apply for me (' + (document.documentElement.lang === 'am' ? 'Amharic' : 'English') + ')'
           });
           await FSF.send(form.dataset.endpoint, payload);
@@ -523,7 +578,7 @@
           cta.setAttribute('aria-hidden', away && !sent ? 'false' : 'true');
           cta.tabIndex = away && !sent ? 0 : -1;
         }).observe(card);
-        cta.addEventListener('click', e => { e.preventDefault(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => form.elements.name.focus({ preventScroll: true }), 500); });
+        cta.addEventListener('click', e => { e.preventDefault(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); setTimeout(() => form.elements.first_name.focus({ preventScroll: true }), 500); });
       }
     })();
   </script>
