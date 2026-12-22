@@ -12,8 +12,8 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&amp;display=swap"></noscript>
   <script>(function(d){var c=d.documentElement.classList,n=navigator,k=n.connection||{};c.add("js");if(k.saveData||/(^|-)2g$/.test(k.effectiveType||"")||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))c.add("lite");if(n.deviceMemory&&n.deviceMemory<=4)c.add("calm")})(document)</script>
-  <link rel="preload" as="image" href="assets/unicaf-campus-aerial-720.webp" type="image/webp" media="(max-width:760px)">
-  <link rel="preload" as="image" href="assets/unicaf-campus-aerial-1600.webp" type="image/webp" media="(min-width:761px)">
+  <link rel="preload" as="image" href="assets/unicaf-campus-hero-720.webp" type="image/webp" media="(max-width:760px)">
+  <link rel="preload" as="image" href="assets/unicaf-campus-hero-1600.webp" type="image/webp" media="(min-width:761px)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FSF Consultancy">
   <meta property="og:title" content="Study at Unicaf University. We can apply for you.">
@@ -50,9 +50,10 @@
 
     /* 1. First screen: Unicaf campus, Unicaf logo, headline and the form */
     /* Campus photo at the back, FSF glass on top (screen blend: the glass shows, its dark background drops out) */
-    .lead{position:relative;color:var(--paper);overflow:hidden;background:linear-gradient(90deg,#0a0b18f2 0%,#0a0b18c4 36%,#0a0b1870 68%,#0a0b1861 100%),url("assets/unicaf-campus-aerial-1600.webp") center 42%/cover no-repeat,var(--night)}
+    .lead{position:relative;color:var(--paper);overflow:hidden;background:linear-gradient(90deg,#0a0b18f2 0%,#0a0b18c4 36%,#0a0b1870 68%,#0a0b1861 100%),url("assets/unicaf-campus-hero-1600.webp") center 40%/cover no-repeat,var(--night)}
     .lead:before{content:"";position:absolute;inset:0;background:url("assets/glass-hero.webp") right center/cover no-repeat;mix-blend-mode:screen;opacity:.9;pointer-events:none}
     .lite .lead:before{display:none}
+    @media(max-width:760px){.lite .lead{background:radial-gradient(ellipse at 80% 12%,#2842a0 0%,transparent 55%),var(--night)!important}}
     .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;width:min(1160px,calc(100% - 32px));height:66px;padding:0 10px 0 clamp(16px,2.4vw,26px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-radius:999px;color:var(--paper)}
     .brand img{display:block;width:58px;height:40px;object-fit:contain}
     .nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px);font-size:14px}
@@ -204,7 +205,7 @@
       .unicaf-logo{width:112px}
       .fsf-mini{width:38px}
       .lead-inner{min-height:0;gap:18px;padding:86px 14px 28px}
-      .lead{background:linear-gradient(180deg,#0a0b18a6 0%,#0a0b1873 30%,#0a0b18d9 62%,var(--night) 80%),url("assets/unicaf-campus-aerial-720.webp") center top/auto 560px no-repeat,var(--night)}
+      .lead{background:linear-gradient(180deg,#0a0b18b3 0%,#0a0b1899 30%,#0a0b18e0 58%,var(--night) 78%),url("assets/unicaf-campus-hero-720.webp") center top/auto 560px no-repeat,var(--night)}
       .lead:before{background:url("assets/glass-hero-phone.webp") center top/100% auto no-repeat;opacity:.42}
       .lead-copy{padding:0 4px}
       .offered{font-size:11px;gap:10px}
