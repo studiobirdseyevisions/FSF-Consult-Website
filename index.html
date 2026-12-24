@@ -77,6 +77,8 @@
     .lead h1 em{font-weight:760;color:#c9d3ff}
     .terms-mark{color:inherit;text-decoration:none}
     .offer{font-size:clamp(18px,1.7vw,22px);line-height:1.45;margin:0;max-width:540px;font-weight:600}
+    .online-line{margin:14px 0 0;font-size:clamp(18px,1.7vw,22px);line-height:1.4;font-weight:700}
+    .online-line .tick{color:#FAB600;font-size:1.1em;margin-right:8px}
     .partner-line{margin:26px 0 0;font-size:14px;line-height:1.5;opacity:.85}
     .partner-line a{text-decoration:underline;text-underline-offset:3px}
 
@@ -182,7 +184,7 @@
     @keyframes spin{to{transform:rotate(360deg)}}
     @keyframes draw{to{stroke-dashoffset:0}}
     .lead-copy>*{animation:rise .7s var(--ease-out) both}
-    .lead-copy h1{animation-delay:.08s}.lead-copy .offer{animation-delay:.18s}.lead-copy .partner-line{animation-delay:.3s}
+    .lead-copy h1{animation-delay:.08s}.lead-copy .offer{animation-delay:.18s}.lead-copy .online-line{animation-delay:.24s}.lead-copy .partner-line{animation-delay:.3s}
     .apply-card{animation:rise .7s var(--ease-out) .2s both}
     .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s var(--ease-out)}
     .js .reveal.visible{opacity:1;transform:none}
@@ -215,6 +217,7 @@
       .offered{font-size:11px;gap:10px}
       .lead h1{font-size:clamp(30px,8.6vw,40px);margin:12px 0 10px;line-height:1.02}
       .offer{font-size:16px}
+      .online-line{font-size:16px;margin-top:8px}
       .partner-line{display:none}
       .apply-card{padding:18px 16px;border-radius:16px}
       .apply-card h2{font-size:19px;margin-bottom:12px}
@@ -264,6 +267,7 @@
           <p class="offered" data-en="Offered by Unicaf University, Zambia" data-am="በUnicaf ዩኒቨርሲቲ፣ ዛምቢያ የሚሰጥ">Offered by Unicaf University, Zambia</p>
           <h1 id="lead-title" data-en="Study at Unicaf University. *We can apply for you.*" data-am="በUnicaf ዩኒቨርሲቲ ይማሩ። *እኛ እናመልክትልዎታለን።*">Study at Unicaf University. <em>We can apply for you.</em></h1>
           <p class="offer"><span data-en="Up to 82% Unicaf scholarship on tuition" data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ">Up to 82% Unicaf scholarship on tuition</span><a class="terms-mark" href="#terms" aria-label="Scholarship terms">*</a>. <span data-en="Bachelor's · Master's." data-am="ባችለር · ማስተርስ።">Bachelor's · Master's.</span></p>
+          <p class="online-line"><span class="tick" aria-hidden="true">✓</span><span data-en="Study online. Keep your job." data-am="በኦንላይን ይማሩ። ስራዎን አይተዉ።">Study online. Keep your job.</span></p>
           <p class="partner-line" data-en="Run by FSF Consultancy, official partner of Unicaf University, Zambia." data-am="በFSF Consultancy የሚመራ፤ የUnicaf ዩኒቨርሲቲ ዛምቢያ ይፋዊ አጋር።">Run by FSF Consultancy, official partner of Unicaf University, Zambia.</p>
         </div>
 
@@ -322,7 +326,7 @@
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span data-en="Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you" data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ* · ባችለር · ማስተርስ · እኛ እናመልክትልዎታለን">Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you</span><span data-en="Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you" data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ* · ባችለር · ማስተርስ · እኛ እናመልክትልዎታለን">Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · We can apply for you</span></div></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span data-en="Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · Study online. Keep your job. · We can apply for you" data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ* · ባችለር · ማስተርስ · በኦንላይን ይማሩ። ስራዎን አይተዉ። · እኛ እናመልክትልዎታለን">Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · Study online. Keep your job. · We can apply for you</span><span data-en="Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · Study online. Keep your job. · We can apply for you" data-am="በትምህርት ክፍያ ላይ እስከ 82% የUnicaf ስኮላርሺፕ* · ባችለር · ማስተርስ · በኦንላይን ይማሩ። ስራዎን አይተዉ። · እኛ እናመልክትልዎታለን">Up to 82% Unicaf scholarship on tuition* · Bachelor's · Master's · Study online. Keep your job. · We can apply for you</span></div></div>
 
     <section class="campus" id="campus" aria-labelledby="campus-title">
       <div class="campus-head">
